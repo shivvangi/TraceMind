@@ -26,7 +26,8 @@ class Settings(BaseSettings):
     AI_TIMEOUT_SECONDS: int = 45
     AI_MAX_RETRIES: int = 2
 
-    # Upload & security limits
+    # Security & Uploads
+    TRACEMIND_API_KEY: str = ""
     MAX_UPLOAD_SIZE_MB: int = 10
     MAX_FILES_PER_INCIDENT: int = 20
     UPLOAD_DIR: str = "./storage/uploads"

@@ -263,3 +263,28 @@ def test_live_log_ingest_and_websocket_broadcast():
         assert msg["type"] == "event_ingested"
         assert msg["event"]["service_name"] == "database-service"
         assert msg["event"]["request_id"] == "live-1"
+
+    del_resp = client.delete(f"/api/incidents/{inc_id}")
+    assert del_resp.status_code == 204
+    assert client.get(f"/api/incidents/{inc_id}").status_code == 404
+
+
+def test_api_key_auth_and_security_headers(monkeypatch):
+    from app.core.config import get_settings
+
+    monkeypatch.setenv("TRACEMIND_API_KEY", "tm_test_secret_123")
+    get_settings.cache_clear()
+    try:
+        # Health stays public and includes security headers
+        h = client.get("/api/health")
+        assert h.status_code == 200
+        assert h.headers.get("x-content-type-options") == "nosniff"
+        assert h.headers.get("x-frame-options") == "DENY"
+
+        # Protected routes require X-API-Key
+        assert client.get("/api/incidents").status_code == 401
+        assert client.get("/api/incidents", headers={"X-API-Key": "wrong"}).status_code == 401
+        assert client.get("/api/incidents", headers={"X-API-Key": "tm_test_secret_123"}).status_code == 200
+    finally:
+        monkeypatch.delenv("TRACEMIND_API_KEY", raising=False)
+        get_settings.cache_clear()

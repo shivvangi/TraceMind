@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session, joinedload
 
 from app.core.config import get_settings
 from app.core.database import SessionLocal, get_db
+from app.core.security import require_api_key, verify_ws_api_key
 from app.models import Event, Feedback, Hypothesis, Incident, Investigation, SourceFile
 from app.schemas.schemas import (
     EventOut,
@@ -33,6 +34,7 @@ from app.services.parsing.log_parser import parse_log_content
 from app.services.realtime.ws_manager import ws_manager
 
 router = APIRouter(prefix="/api")
+protected_router = APIRouter(dependencies=[Depends(require_api_key)])
 
 
 def _next_incident_code(db: Session) -> str:
@@ -72,7 +74,7 @@ def health_check():
     return {"status": "ok", "service": "tracemind-api"}
 
 
-@router.get("/settings")
+@protected_router.get("/settings")
 def get_public_settings():
     s = get_settings()
     gemini_configured = bool(s.GEMINI_API_KEY and s.GEMINI_API_KEY != "your_gemini_api_key_here")
@@ -86,7 +88,7 @@ def get_public_settings():
     }
 
 
-@router.get("/dashboard")
+@protected_router.get("/dashboard")
 def get_dashboard(db: Session = Depends(get_db)):
     total_incidents = db.query(func.count(Incident.id)).scalar() or 0
     active_investigations = (
@@ -151,7 +153,7 @@ def get_dashboard(db: Session = Depends(get_db)):
     }
 
 
-@router.post("/incidents", response_model=IncidentSummaryOut, status_code=status.HTTP_201_CREATED)
+@protected_router.post("/incidents", response_model=IncidentSummaryOut, status_code=status.HTTP_201_CREATED)
 async def create_incident(payload: IncidentCreate, db: Session = Depends(get_db)):
     inc = Incident(
         incident_code=_next_incident_code(db),
@@ -170,7 +172,7 @@ async def create_incident(payload: IncidentCreate, db: Session = Depends(get_db)
     return summary
 
 
-@router.get("/incidents", response_model=PaginatedIncidentsOut)
+@protected_router.get("/incidents", response_model=PaginatedIncidentsOut)
 def list_incidents(
     search: Optional[str] = None,
     severity: Optional[str] = None,
@@ -210,7 +212,7 @@ def list_incidents(
     return PaginatedIncidentsOut(items=items, total=total, page=page, page_size=page_size)
 
 
-@router.get("/incidents/{incident_id}", response_model=IncidentDetailOut)
+@protected_router.get("/incidents/{incident_id}", response_model=IncidentDetailOut)
 def get_incident(incident_id: str, db: Session = Depends(get_db)):
     inc = db.query(Incident).filter(Incident.id == incident_id).first()
     if not inc:
@@ -245,7 +247,7 @@ def get_incident(incident_id: str, db: Session = Depends(get_db)):
     )
 
 
-@router.patch("/incidents/{incident_id}", response_model=IncidentSummaryOut)
+@protected_router.patch("/incidents/{incident_id}", response_model=IncidentSummaryOut)
 def update_incident(incident_id: str, payload: IncidentUpdate, db: Session = Depends(get_db)):
     inc = db.query(Incident).filter(Incident.id == incident_id).first()
     if not inc:
@@ -259,7 +261,7 @@ def update_incident(incident_id: str, payload: IncidentUpdate, db: Session = Dep
     return _to_incident_summary(db, inc)
 
 
-@router.delete("/incidents/{incident_id}", status_code=status.HTTP_204_NO_CONTENT)
+@protected_router.delete("/incidents/{incident_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_incident(incident_id: str, db: Session = Depends(get_db)):
     inc = db.query(Incident).filter(Incident.id == incident_id).first()
     if not inc:
@@ -270,7 +272,7 @@ async def delete_incident(incident_id: str, db: Session = Depends(get_db)):
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
-@router.post("/incidents/{incident_id}/files", response_model=List[SourceFileOut], status_code=status.HTTP_201_CREATED)
+@protected_router.post("/incidents/{incident_id}/files", response_model=List[SourceFileOut], status_code=status.HTTP_201_CREATED)
 async def upload_incident_files(
     incident_id: str,
     files: List[UploadFile] = File(...),
@@ -356,7 +358,7 @@ async def upload_incident_files(
     return [SourceFileOut.model_validate(f) for f in created_files]
 
 
-@router.get("/incidents/{incident_id}/events", response_model=PaginatedEventsOut)
+@protected_router.get("/incidents/{incident_id}/events", response_model=PaginatedEventsOut)
 def get_incident_events(
     incident_id: str,
     severity: Optional[str] = None,
@@ -427,7 +429,7 @@ def get_incident_events(
     )
 
 
-@router.post("/incidents/{incident_id}/investigations", response_model=InvestigationOut, status_code=status.HTTP_201_CREATED)
+@protected_router.post("/incidents/{incident_id}/investigations", response_model=InvestigationOut, status_code=status.HTTP_201_CREATED)
 async def trigger_investigation(
     incident_id: str,
     payload: Optional[InvestigationCreateRequest] = None,
@@ -460,7 +462,7 @@ async def trigger_investigation(
     return out
 
 
-@router.get("/investigations/{investigation_id}", response_model=InvestigationOut)
+@protected_router.get("/investigations/{investigation_id}", response_model=InvestigationOut)
 def get_investigation(investigation_id: str, db: Session = Depends(get_db)):
     inv = (
         db.query(Investigation)
@@ -477,7 +479,7 @@ def get_investigation(investigation_id: str, db: Session = Depends(get_db)):
     return InvestigationOut.model_validate(inv)
 
 
-@router.get("/investigations/{investigation_id}/report")
+@protected_router.get("/investigations/{investigation_id}/report")
 def get_investigation_report(
     investigation_id: str,
     format: str = Query(default="markdown", pattern="^(markdown|pdf|json)$"),
@@ -526,7 +528,7 @@ def get_investigation_report(
     )
 
 
-@router.post("/investigations/{investigation_id}/feedback", response_model=FeedbackOut, status_code=status.HTTP_201_CREATED)
+@protected_router.post("/investigations/{investigation_id}/feedback", response_model=FeedbackOut, status_code=status.HTTP_201_CREATED)
 def submit_feedback(investigation_id: str, payload: FeedbackCreate, db: Session = Depends(get_db)):
     inv = db.query(Investigation).filter(Investigation.id == investigation_id).first()
     if not inv:
@@ -544,7 +546,7 @@ def submit_feedback(investigation_id: str, payload: FeedbackCreate, db: Session 
     return FeedbackOut.model_validate(fb)
 
 
-@router.post("/demo/load")
+@protected_router.post("/demo/load")
 def load_demo_scenarios(db: Session = Depends(get_db)):
     """Load the controlled demo incidents (DB pool exhaustion + ambiguous latency) and run investigations."""
     sample_root = Path(__file__).resolve().parents[3] / "sample_data" / "incidents"
@@ -731,7 +733,7 @@ def _ingest_lines_sync(
     return [EventOut.model_validate(e) for e in created_events]
 
 
-@router.post("/incidents/{incident_id}/ingest")
+@protected_router.post("/incidents/{incident_id}/ingest")
 async def ingest_live_logs(
     incident_id: str,
     payload: LiveIngestRequest,
@@ -755,7 +757,7 @@ async def ingest_live_logs(
     return {"ingested": len(events_out), "events": events_out}
 
 
-@router.post("/incidents/{incident_id}/simulate-stream")
+@protected_router.post("/incidents/{incident_id}/simulate-stream")
 async def simulate_live_stream(incident_id: str, db: Session = Depends(get_db)):
     """Stream realistic production logs line-by-line in real time over WebSocket."""
     inc = db.query(Incident).filter(Incident.id == incident_id).first()
@@ -812,6 +814,9 @@ async def simulate_live_stream(incident_id: str, db: Session = Depends(get_db)):
 
 @router.websocket("/ws/live")
 async def websocket_global_live(websocket: WebSocket):
+    if not verify_ws_api_key(websocket):
+        await websocket.close(code=1008)
+        return
     await ws_manager.connect_global(websocket)
     try:
         while True:
@@ -822,9 +827,15 @@ async def websocket_global_live(websocket: WebSocket):
 
 @router.websocket("/ws/incidents/{incident_id}")
 async def websocket_incident_live(websocket: WebSocket, incident_id: str):
+    if not verify_ws_api_key(websocket):
+        await websocket.close(code=1008)
+        return
     await ws_manager.connect_incident(incident_id, websocket)
     try:
         while True:
             await websocket.receive_text()
     except WebSocketDisconnect:
         ws_manager.disconnect_incident(incident_id, websocket)
+
+
+router.include_router(protected_router)
