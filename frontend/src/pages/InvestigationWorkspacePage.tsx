@@ -20,8 +20,9 @@ import {
   simulateLiveStream,
   submitFeedback,
   triggerInvestigation,
+  updateIncident,
 } from "../services/api";
-import type { Hypothesis, IncidentDetail, LogEvent } from "../types";
+import type { Hypothesis, IncidentDetail, IncidentStatus, LogEvent } from "../types";
 import { SeverityBadge, StatusBadge } from "../components/StatusBadge";
 
 export function InvestigationWorkspacePage() {
@@ -219,6 +220,21 @@ export function InvestigationWorkspacePage() {
           )}
         </div>
         <div className="flex items-center gap-2 shrink-0">
+          <select
+            value={detail.status}
+            onChange={async (e) => {
+              const next = e.target.value as IncidentStatus;
+              await updateIncident(detail.id, { status: next });
+              await loadAll();
+            }}
+            aria-label="Incident status"
+            className="px-2 py-1 text-xs bg-white border border-[#E2E8F0] rounded-md text-[#334155] focus:outline-none focus:border-[#4F46E5]"
+          >
+            <option value="OPEN">OPEN</option>
+            <option value="INVESTIGATING">INVESTIGATING</option>
+            <option value="RESOLVED">RESOLVED</option>
+            <option value="CLOSED">CLOSED</option>
+          </select>
           <button
             onClick={handleSimulateStream}
             disabled={streaming}
