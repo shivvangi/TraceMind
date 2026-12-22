@@ -86,18 +86,18 @@ export function NewInvestigationPage() {
   };
 
   return (
-    <div className="p-5 max-w-3xl mx-auto space-y-5">
-      <div className="border-b border-[#263247] pb-4">
-        <h1 className="text-lg font-semibold tracking-tight">New Investigation</h1>
-        <p className="text-xs text-[#94A3B8] mt-0.5">
+    <div className="px-4 lg:px-8 py-6 max-w-4xl mx-auto space-y-5">
+      <div className="border-b border-[#E2E8F0] pb-4">
+        <h1 className="text-lg font-semibold tracking-tight text-[#0F172A]">New Investigation</h1>
+        <p className="text-xs text-[#64748B] mt-0.5">
           Create an incident, upload application logs, and launch evidence-grounded root-cause analysis.
         </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="bg-[#111827] border border-[#263247] rounded p-4 space-y-4">
+        <div className="tm-card rounded-xl p-5 space-y-4">
           <div>
-            <label className="block text-xs font-medium text-[#F8FAFC] mb-1">
+            <label className="block text-xs font-medium text-[#0F172A] mb-1.5">
               Incident Title *
             </label>
             <input
@@ -106,12 +106,12 @@ export function NewInvestigationPage() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g., Production API 500 Spike on /orders"
-              className="w-full px-3 py-1.5 text-xs bg-[#0B0F19] border border-[#263247] rounded text-[#F8FAFC] placeholder-[#64748B] focus:outline-none focus:border-[#6366F1]"
+              className="w-full px-3 py-2 text-xs bg-[#F8FAFC] border border-[#E2E8F0] rounded-md text-[#0F172A] placeholder-[#94A3B8] focus:outline-none focus:border-[#4F46E5] focus:bg-white transition-all"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#F8FAFC] mb-1">
+            <label className="block text-xs font-medium text-[#0F172A] mb-1.5">
               Description & Symptoms
             </label>
             <textarea
@@ -119,19 +119,19 @@ export function NewInvestigationPage() {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Describe observed impact, alerts, or recent deployments..."
-              className="w-full px-3 py-1.5 text-xs bg-[#0B0F19] border border-[#263247] rounded text-[#F8FAFC] placeholder-[#64748B] focus:outline-none focus:border-[#6366F1]"
+              className="w-full px-3 py-2 text-xs bg-[#F8FAFC] border border-[#E2E8F0] rounded-md text-[#0F172A] placeholder-[#94A3B8] focus:outline-none focus:border-[#4F46E5] focus:bg-white transition-all"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-[#F8FAFC] mb-1">
+              <label className="block text-xs font-medium text-[#0F172A] mb-1.5">
                 Severity
               </label>
               <select
                 value={severity}
                 onChange={(e) => setSeverity(e.target.value as Severity)}
-                className="w-full px-3 py-1.5 text-xs bg-[#0B0F19] border border-[#263247] rounded text-[#F8FAFC]"
+                className="w-full px-3 py-2 text-xs bg-[#F8FAFC] border border-[#E2E8F0] rounded-md text-[#0F172A] focus:outline-none focus:border-[#4F46E5]"
               >
                 <option value="CRITICAL">CRITICAL</option>
                 <option value="HIGH">HIGH</option>
@@ -140,7 +140,7 @@ export function NewInvestigationPage() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#F8FAFC] mb-1">
+              <label className="block text-xs font-medium text-[#0F172A] mb-1.5">
                 Environment
               </label>
               <input
@@ -148,7 +148,7 @@ export function NewInvestigationPage() {
                 value={environment}
                 onChange={(e) => setEnvironment(e.target.value)}
                 placeholder="production / staging"
-                className="w-full px-3 py-1.5 text-xs bg-[#0B0F19] border border-[#263247] rounded text-[#F8FAFC]"
+                className="w-full px-3 py-2 text-xs bg-[#F8FAFC] border border-[#E2E8F0] rounded-md text-[#0F172A] focus:outline-none focus:border-[#4F46E5]"
               />
             </div>
           </div>
@@ -166,18 +166,18 @@ export function NewInvestigationPage() {
             setDragActive(false);
             validateAndAddFiles(e.dataTransfer.files);
           }}
-          className={`bg-[#111827] border-2 border-dashed rounded p-6 text-center transition-colors ${
-            dragActive ? "border-[#6366F1] bg-[#151D2E]" : "border-[#263247]"
+          className={`bg-white border-2 border-dashed rounded-xl p-7 text-center transition-all ${
+            dragActive ? "border-[#4F46E5] bg-[#EEF2FF]/40" : "border-[#CBD5E1] hover:border-[#94A3B8]"
           }`}
         >
-          <Upload className="w-6 h-6 text-[#94A3B8] mx-auto mb-2" />
-          <p className="text-xs font-medium text-[#F8FAFC]">
+          <Upload className="w-6 h-6 text-[#4F46E5] mx-auto mb-2" />
+          <p className="text-xs font-medium text-[#0F172A]">
             Drag and drop log files here, or browse
           </p>
-          <p className="text-[11px] text-[#94A3B8] mt-1 font-mono">
+          <p className="text-[11px] text-[#64748B] mt-1 font-mono">
             Supported: .log, .txt, .jsonl, .json (max 10 MB per file)
           </p>
-          <label className="inline-block mt-3 px-3 py-1.5 text-xs font-medium bg-[#151D2E] hover:bg-[#1E293B] border border-[#263247] rounded cursor-pointer">
+          <label className="inline-block mt-3 px-3.5 py-1.5 text-xs font-medium bg-[#F8FAFC] hover:bg-white border border-[#E2E8F0] rounded-md cursor-pointer text-[#334155] tm-btn-secondary">
             Select Files
             <input
               type="file"
@@ -189,28 +189,27 @@ export function NewInvestigationPage() {
           </label>
         </div>
 
-        {/* Selected Files List */}
         {files.length > 0 && (
-          <div className="bg-[#111827] border border-[#263247] rounded divide-y divide-[#263247]">
-            <div className="px-4 py-2 text-[11px] font-mono uppercase text-[#94A3B8]">
+          <div className="tm-card rounded-xl divide-y divide-[#F1F5F9] overflow-hidden">
+            <div className="px-4 py-2 text-[11px] font-mono uppercase text-[#64748B] bg-[#F8FAFC]">
               Queued Log Files ({files.length})
             </div>
             {files.map((f, idx) => (
               <div
                 key={`${f.name}-${idx}`}
-                className="px-4 py-2 flex items-center justify-between text-xs"
+                className="px-4 py-2.5 flex items-center justify-between text-xs"
               >
                 <div className="flex items-center gap-2 min-w-0">
-                  <FileText className="w-3.5 h-3.5 text-[#818CF8]" />
-                  <span className="font-mono truncate">{f.name}</span>
-                  <span className="text-[#94A3B8] font-mono text-[11px]">
+                  <FileText className="w-3.5 h-3.5 text-[#4F46E5]" />
+                  <span className="font-mono truncate text-[#0F172A]">{f.name}</span>
+                  <span className="text-[#64748B] font-mono text-[11px]">
                     ({(f.size / 1024).toFixed(1)} KB)
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setFiles(files.filter((_, i) => i !== idx))}
-                  className="text-[#94A3B8] hover:text-[#EF4444]"
+                  className="text-[#94A3B8] hover:text-[#DC2626] transition-colors"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -220,21 +219,21 @@ export function NewInvestigationPage() {
         )}
 
         {error && (
-          <div className="p-3 flex items-center gap-2 text-xs bg-[#EF4444]/10 border border-[#EF4444]/30 text-[#FCA5A5] rounded">
+          <div className="p-3 flex items-center gap-2 text-xs bg-[#FEF2F2] border border-[#FECACA] text-[#B91C1C] rounded-md">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
         {statusMsg && (
-          <div className="p-3 bg-[#151D2E] border border-[#263247] rounded space-y-2">
+          <div className="tm-card p-3.5 rounded-lg space-y-2">
             <div className="flex items-center justify-between text-xs">
-              <span className="text-[#F8FAFC]">{statusMsg}</span>
-              <span className="font-mono text-[#818CF8]">{uploadProgress}%</span>
+              <span className="text-[#0F172A] font-medium">{statusMsg}</span>
+              <span className="font-mono text-[#4F46E5]">{uploadProgress}%</span>
             </div>
-            <div className="w-full h-1.5 bg-[#0B0F19] rounded overflow-hidden">
+            <div className="w-full h-1.5 bg-[#E2E8F0] rounded-full overflow-hidden">
               <div
-                className="h-full bg-[#6366F1] transition-all"
+                className="h-full bg-[#4F46E5] transition-all"
                 style={{ width: `${uploadProgress}%` }}
               />
             </div>
@@ -242,7 +241,7 @@ export function NewInvestigationPage() {
         )}
 
         {parsedFiles.length > 0 && (
-          <div className="p-3 bg-[#22C55E]/10 border border-[#22C55E]/30 rounded text-xs flex items-center gap-2 text-[#22C55E]">
+          <div className="p-3 bg-[#F0FDF4] border border-[#BBF7D0] rounded-md text-xs flex items-center gap-2 text-[#15803D]">
             <CheckCircle2 className="w-4 h-4" />
             <span>Parsed {parsedFiles.length} file(s) successfully.</span>
           </div>
@@ -252,7 +251,7 @@ export function NewInvestigationPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium bg-[#6366F1] hover:bg-[#5558E6] text-white rounded disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium bg-[#4F46E5] hover:bg-[#4338CA] text-white rounded-md tm-btn-primary disabled:opacity-50"
           >
             <Play className="w-3.5 h-3.5" />
             {submitting ? "Investigating..." : "Upload Logs & Start Investigation"}

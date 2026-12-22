@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -7,9 +7,6 @@ import {
   ChevronRight,
   Download,
   FileCode2,
-  Filter,
-  GitCommitHorizontal,
-  Layers,
   Play,
   Search,
   Sparkles,
@@ -36,7 +33,6 @@ export function InvestigationWorkspacePage() {
   const [rightTab, setRightTab] = useState<"hypotheses" | "evidence">("hypotheses");
   const [expandedHypId, setExpandedHypId] = useState<string | null>(null);
 
-  // Filters
   const [severityFilter, setSeverityFilter] = useState("");
   const [serviceFilter, setServiceFilter] = useState("");
   const [requestIdFilter, setRequestIdFilter] = useState("");
@@ -48,7 +44,6 @@ export function InvestigationWorkspacePage() {
   const [streaming, setStreaming] = useState(false);
   const [liveStatus, setLiveStatus] = useState<string | null>(null);
 
-  // Feedback state
   const [rating, setRating] = useState(5);
   const [accurate, setAccurate] = useState(true);
   const [comment, setComment] = useState("");
@@ -187,38 +182,38 @@ export function InvestigationWorkspacePage() {
   };
 
   if (loading) {
-    return <div className="p-6 text-xs text-[#94A3B8]">Loading investigation workspace...</div>;
+    return <div className="p-6 text-xs text-[#64748B]">Loading investigation workspace...</div>;
   }
 
   if (!detail) {
-    return <div className="p-6 text-xs text-[#EF4444]">Incident not found.</div>;
+    return <div className="p-6 text-xs text-[#DC2626]">Incident not found.</div>;
   }
 
   const inv = detail.latest_investigation;
 
   return (
-    <div className="h-[calc(100vh-3rem)] md:h-screen flex flex-col bg-[#0B0F19]">
+    <div className="h-[calc(100vh-3.5rem)] flex flex-col bg-[#F8FAFC]/80">
       {/* Top Workspace Bar */}
-      <div className="h-12 px-4 border-b border-[#263247] bg-[#111827] flex items-center justify-between gap-3 shrink-0">
+      <div className="h-12 px-4 lg:px-6 border-b border-[#E2E8F0] bg-white flex items-center justify-between gap-3 shrink-0">
         <div className="flex items-center gap-2.5 min-w-0">
-          <span className="font-mono text-xs text-[#818CF8] shrink-0">
+          <span className="font-mono text-xs font-medium text-[#4F46E5] shrink-0">
             {detail.incident_code}
           </span>
-          <h1 className="text-xs sm:text-sm font-semibold truncate">{detail.title}</h1>
+          <h1 className="text-xs sm:text-sm font-semibold truncate text-[#0F172A]">{detail.title}</h1>
           <SeverityBadge severity={detail.severity} />
           <StatusBadge status={detail.status} />
           <span
-            className={`inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-mono rounded border ${
+            className={`inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-mono rounded-full border ${
               wsConnected
-                ? "bg-[#22C55E]/10 text-[#22C55E] border-[#22C55E]/30"
-                : "bg-[#151D2E] text-[#64748B] border-[#263247]"
+                ? "bg-[#F0FDF4] text-[#15803D] border-[#BBF7D0]"
+                : "bg-[#F1F5F9] text-[#64748B] border-[#E2E8F0]"
             }`}
           >
-            <span className={`w-1.5 h-1.5 rounded-full ${wsConnected ? "bg-[#22C55E] animate-pulse" : "bg-[#64748B]"}`} />
+            <span className={`w-1.5 h-1.5 rounded-full ${wsConnected ? "bg-[#16A34A] animate-pulse" : "bg-[#94A3B8]"}`} />
             {wsConnected ? "LIVE" : "OFFLINE"}
           </span>
           {liveStatus && (
-            <span className="hidden xl:inline text-[11px] font-mono text-[#818CF8] truncate max-w-[260px]">
+            <span className="hidden xl:inline text-[11px] font-mono text-[#4F46E5] truncate max-w-[260px]">
               {liveStatus}
             </span>
           )}
@@ -227,7 +222,7 @@ export function InvestigationWorkspacePage() {
           <button
             onClick={handleSimulateStream}
             disabled={streaming}
-            className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 text-xs bg-[#151D2E] hover:bg-[#1E293B] border border-[#263247] rounded text-[#22C55E] disabled:opacity-50"
+            className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 text-xs bg-[#F0FDF4] hover:bg-[#DCFCE7] border border-[#BBF7D0] rounded-md text-[#15803D] font-medium tm-btn-secondary disabled:opacity-50"
           >
             {streaming ? "Streaming..." : "Simulate Live Stream"}
           </button>
@@ -235,13 +230,13 @@ export function InvestigationWorkspacePage() {
             <>
               <a
                 href={getReportDownloadUrl(inv.id, "markdown")}
-                className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-xs bg-[#151D2E] hover:bg-[#1E293B] border border-[#263247] rounded text-[#F8FAFC]"
+                className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-xs bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] rounded-md text-[#334155] tm-btn-secondary"
               >
                 <Download className="w-3 h-3" /> MD
               </a>
               <a
                 href={getReportDownloadUrl(inv.id, "pdf")}
-                className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-xs bg-[#151D2E] hover:bg-[#1E293B] border border-[#263247] rounded text-[#F8FAFC]"
+                className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-xs bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] rounded-md text-[#334155] tm-btn-secondary"
               >
                 <Download className="w-3 h-3" /> PDF
               </a>
@@ -250,7 +245,7 @@ export function InvestigationWorkspacePage() {
           <button
             onClick={handleRunInvestigation}
             disabled={runningInv}
-            className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium bg-[#6366F1] hover:bg-[#5558E6] text-white rounded disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium bg-[#4F46E5] hover:bg-[#4338CA] text-white rounded-md tm-btn-primary disabled:opacity-50"
           >
             <Play className="w-3 h-3" />
             {runningInv ? "Analyzing..." : inv ? "Re-run Analysis" : "Start Investigation"}
@@ -260,23 +255,23 @@ export function InvestigationWorkspacePage() {
 
       {/* Three-Pane Diagnostic Workspace */}
       <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0 overflow-hidden">
-        {/* LEFT PANE: Files, Services, Correlated Groups */}
-        <aside className="hidden lg:flex lg:col-span-2 flex-col border-r border-[#263247] bg-[#111827]/60 overflow-y-auto">
-          <div className="p-3 border-b border-[#263247]">
-            <div className="text-[10px] font-mono uppercase tracking-wider text-[#94A3B8] mb-2">
+        {/* LEFT PANE */}
+        <aside className="hidden lg:flex lg:col-span-2 flex-col border-r border-[#E2E8F0] bg-white/80 overflow-y-auto">
+          <div className="p-3 border-b border-[#E2E8F0]">
+            <div className="text-[10px] font-mono uppercase tracking-wider text-[#64748B] mb-2">
               Source Files ({detail.source_files.length})
             </div>
             <div className="space-y-1">
               {detail.source_files.map((f) => (
                 <div
                   key={f.id}
-                  className="text-xs flex items-center justify-between py-1 px-1.5 rounded bg-[#151D2E]/60 border border-[#263247]/60"
+                  className="text-xs flex items-center justify-between py-1 px-2 rounded bg-[#F8FAFC] border border-[#E2E8F0]"
                 >
-                  <span className="font-mono text-[11px] truncate flex items-center gap-1.5">
-                    <FileCode2 className="w-3 h-3 text-[#818CF8] shrink-0" />
+                  <span className="font-mono text-[11px] truncate flex items-center gap-1.5 text-[#0F172A]">
+                    <FileCode2 className="w-3 h-3 text-[#4F46E5] shrink-0" />
                     {f.original_filename}
                   </span>
-                  <span className="font-mono text-[10px] text-[#EF4444] ml-1">
+                  <span className="font-mono text-[10px] text-[#DC2626] ml-1">
                     {f.error_count}e
                   </span>
                 </div>
@@ -284,15 +279,15 @@ export function InvestigationWorkspacePage() {
             </div>
           </div>
 
-          <div className="p-3 border-b border-[#263247]">
-            <div className="text-[10px] font-mono uppercase tracking-wider text-[#94A3B8] mb-2">
+          <div className="p-3 border-b border-[#E2E8F0]">
+            <div className="text-[10px] font-mono uppercase tracking-wider text-[#64748B] mb-2">
               Services ({services.length})
             </div>
             <div className="space-y-0.5">
               <button
                 onClick={() => setServiceFilter("")}
-                className={`w-full text-left px-2 py-1 rounded text-xs font-mono ${
-                  !serviceFilter ? "bg-[#151D2E] text-[#F8FAFC]" : "text-[#94A3B8] hover:text-[#F8FAFC]"
+                className={`w-full text-left px-2 py-1 rounded text-xs font-mono transition-colors ${
+                  !serviceFilter ? "bg-[#EEF2FF] text-[#4F46E5] font-medium" : "text-[#475569] hover:bg-[#F8FAFC]"
                 }`}
               >
                 All services
@@ -301,10 +296,10 @@ export function InvestigationWorkspacePage() {
                 <button
                   key={svc}
                   onClick={() => setServiceFilter(svc === serviceFilter ? "" : svc)}
-                  className={`w-full text-left px-2 py-1 rounded text-xs font-mono truncate ${
+                  className={`w-full text-left px-2 py-1 rounded text-xs font-mono truncate transition-colors ${
                     serviceFilter === svc
-                      ? "bg-[#6366F1]/20 text-[#818CF8] border border-[#6366F1]/40"
-                      : "text-[#94A3B8] hover:text-[#F8FAFC]"
+                      ? "bg-[#EEF2FF] text-[#4F46E5] border border-[#C7D2FE] font-medium"
+                      : "text-[#475569] hover:bg-[#F8FAFC]"
                   }`}
                 >
                   {svc}
@@ -314,7 +309,7 @@ export function InvestigationWorkspacePage() {
           </div>
 
           <div className="p-3">
-            <div className="text-[10px] font-mono uppercase tracking-wider text-[#94A3B8] mb-2">
+            <div className="text-[10px] font-mono uppercase tracking-wider text-[#64748B] mb-2">
               Request Groups
             </div>
             <div className="space-y-1">
@@ -324,14 +319,14 @@ export function InvestigationWorkspacePage() {
                   onClick={() =>
                     setRequestIdFilter(requestIdFilter === g.group_key ? "" : g.group_key)
                   }
-                  className={`w-full text-left px-2 py-1 rounded text-[11px] font-mono flex items-center justify-between border ${
+                  className={`w-full text-left px-2 py-1 rounded text-[11px] font-mono flex items-center justify-between border transition-colors ${
                     requestIdFilter === g.group_key
-                      ? "bg-[#6366F1]/20 border-[#6366F1]/40 text-[#F8FAFC]"
-                      : "border-transparent text-[#94A3B8] hover:bg-[#151D2E]"
+                      ? "bg-[#EEF2FF] border-[#C7D2FE] text-[#4F46E5]"
+                      : "border-transparent text-[#475569] hover:bg-[#F8FAFC]"
                   }`}
                 >
                   <span className="truncate">{g.group_key}</span>
-                  <span className={g.error_count > 0 ? "text-[#EF4444]" : "text-[#64748B]"}>
+                  <span className={g.error_count > 0 ? "text-[#DC2626]" : "text-[#94A3B8]"}>
                     {g.event_count}
                   </span>
                 </button>
@@ -340,10 +335,9 @@ export function InvestigationWorkspacePage() {
           </div>
         </aside>
 
-        {/* CENTER PANE: Chronological Incident Timeline */}
-        <section className="lg:col-span-5 flex flex-col border-r border-[#263247] min-h-0">
-          {/* Timeline Filter Bar */}
-          <div className="p-2.5 border-b border-[#263247] bg-[#111827] flex flex-wrap items-center gap-2 shrink-0">
+        {/* CENTER PANE: Timeline */}
+        <section className="lg:col-span-5 flex flex-col border-r border-[#E2E8F0] min-h-0 bg-white">
+          <div className="p-2.5 border-b border-[#E2E8F0] bg-[#F8FAFC] flex flex-wrap items-center gap-2 shrink-0">
             <div className="relative flex-1 min-w-[140px]">
               <Search className="w-3.5 h-3.5 text-[#94A3B8] absolute left-2 top-2" />
               <input
@@ -351,13 +345,13 @@ export function InvestigationWorkspacePage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search timeline..."
-                className="w-full pl-7 pr-2 py-1 text-xs bg-[#0B0F19] border border-[#263247] rounded text-[#F8FAFC] placeholder-[#64748B] focus:outline-none focus:border-[#6366F1]"
+                className="w-full pl-7 pr-2 py-1 text-xs bg-white border border-[#E2E8F0] rounded text-[#0F172A] placeholder-[#94A3B8] focus:outline-none focus:border-[#4F46E5]"
               />
             </div>
             <select
               value={severityFilter}
               onChange={(e) => setSeverityFilter(e.target.value)}
-              className="px-2 py-1 text-xs bg-[#0B0F19] border border-[#263247] rounded text-[#F8FAFC]"
+              className="px-2 py-1 text-xs bg-white border border-[#E2E8F0] rounded text-[#334155]"
             >
               <option value="">All Levels</option>
               <option value="CRITICAL">CRITICAL</option>
@@ -373,14 +367,13 @@ export function InvestigationWorkspacePage() {
                   setRequestIdFilter("");
                   setSearchQuery("");
                 }}
-                className="px-2 py-1 text-[11px] text-[#818CF8] hover:underline"
+                className="px-2 py-1 text-[11px] text-[#4F46E5] hover:underline"
               >
                 Clear
               </button>
             )}
           </div>
 
-          {/* Vertical Timeline */}
           <div className="flex-1 overflow-y-auto p-3 space-y-1">
             {filteredEvents.length === 0 ? (
               <div className="p-8 text-center text-xs text-[#64748B]">
@@ -392,12 +385,12 @@ export function InvestigationWorkspacePage() {
                 const isExpanded = expandedEventIds.has(ev.id);
                 const dotColor =
                   ev.severity === "CRITICAL"
-                    ? "bg-[#EF4444] ring-[#EF4444]/30"
+                    ? "bg-[#DC2626] ring-[#FEE2E2]"
                     : ev.severity === "ERROR"
-                    ? "bg-[#F87171] ring-[#EF4444]/20"
+                    ? "bg-[#EF4444] ring-[#FEE2E2]"
                     : ev.severity === "WARNING"
-                    ? "bg-[#F59E0B] ring-[#F59E0B]/20"
-                    : "bg-[#64748B] ring-[#263247]";
+                    ? "bg-[#D97706] ring-[#FEF3C7]"
+                    : "bg-[#94A3B8] ring-[#F1F5F9]";
 
                 return (
                   <div
@@ -406,34 +399,30 @@ export function InvestigationWorkspacePage() {
                       setSelectedEvent(ev);
                       setRightTab("evidence");
                     }}
-                    className={`relative pl-6 pr-2.5 py-2 rounded border cursor-pointer transition-colors ${
+                    className={`relative pl-6 pr-2.5 py-2 rounded-md border cursor-pointer transition-all ${
                       isSelected
-                        ? "bg-[#151D2E] border-[#6366F1]/60"
-                        : "bg-transparent border-transparent hover:bg-[#111827] hover:border-[#263247]"
+                        ? "bg-[#EEF2FF]/60 border-[#C7D2FE]"
+                        : "bg-transparent border-transparent hover:bg-[#F8FAFC] hover:border-[#E2E8F0]"
                     }`}
                   >
-                    {/* Vertical connecting line */}
-                    <span className="absolute left-2.5 top-0 bottom-0 w-px bg-[#263247]" />
-                    {/* Severity node */}
-                    <span
-                      className={`absolute left-[7px] top-3 w-2 h-2 rounded-full ring-4 ${dotColor}`}
-                    />
+                    <span className="absolute left-2.5 top-0 bottom-0 w-px bg-[#E2E8F0]" />
+                    <span className={`absolute left-[7px] top-3 w-2 h-2 rounded-full ring-4 ${dotColor}`} />
 
                     <div className="flex items-center justify-between gap-2 text-[11px]">
                       <div className="flex items-center gap-2 min-w-0">
-                        <span className="font-mono text-[#94A3B8] shrink-0">
+                        <span className="font-mono text-[#64748B] shrink-0">
                           {ev.timestamp
                             ? new Date(ev.timestamp).toISOString().slice(11, 23) + "Z"
                             : "NO_TS"}
                         </span>
                         <SeverityBadge severity={ev.severity} />
                         {ev.service_name && (
-                          <span className="font-mono text-[#818CF8] truncate">
+                          <span className="font-mono text-[#4F46E5] font-medium truncate">
                             {ev.service_name}
                           </span>
                         )}
                         {ev.is_root_cause_candidate && (
-                          <span className="px-1.5 py-0.5 text-[10px] font-mono bg-[#F59E0B]/15 text-[#F59E0B] border border-[#F59E0B]/30 rounded">
+                          <span className="px-1.5 py-0.5 text-[10px] font-mono bg-[#FFFBEB] text-[#B45309] border border-[#FDE68A] rounded-sm">
                             ROOT CANDIDATE
                           </span>
                         )}
@@ -444,33 +433,25 @@ export function InvestigationWorkspacePage() {
                           e.stopPropagation();
                           toggleExpand(ev.id);
                         }}
-                        className="text-[#64748B] hover:text-[#F8FAFC]"
+                        className="text-[#94A3B8] hover:text-[#0F172A]"
                         aria-label="Toggle log details"
                       >
-                        {isExpanded ? (
-                          <ChevronDown className="w-3.5 h-3.5" />
-                        ) : (
-                          <ChevronRight className="w-3.5 h-3.5" />
-                        )}
+                        {isExpanded ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
                       </button>
                     </div>
 
-                    <div className="mt-1 font-mono text-xs text-[#F8FAFC] break-words">
+                    <div className="mt-1 font-mono text-xs text-[#0F172A] break-words">
                       {ev.message}
                     </div>
 
                     <div className="mt-1 flex items-center gap-3 text-[10px] font-mono text-[#64748B]">
-                      <span>
-                        {ev.original_filename}:{ev.line_number}
-                      </span>
+                      <span>{ev.original_filename}:{ev.line_number}</span>
                       {ev.request_id && <span>req={ev.request_id}</span>}
-                      {ev.exception_type && (
-                        <span className="text-[#F87171]">{ev.exception_type}</span>
-                      )}
+                      {ev.exception_type && <span className="text-[#DC2626]">{ev.exception_type}</span>}
                     </div>
 
                     {isExpanded && (
-                      <pre className="mt-2 p-2 bg-[#0B0F19] border border-[#263247] rounded text-[11px] font-mono text-[#94A3B8] overflow-x-auto whitespace-pre-wrap">
+                      <pre className="mt-2 p-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded text-[11px] font-mono text-[#334155] overflow-x-auto whitespace-pre-wrap">
                         {ev.raw_log_text}
                       </pre>
                     )}
@@ -481,29 +462,29 @@ export function InvestigationWorkspacePage() {
           </div>
         </section>
 
-        {/* RIGHT PANE: Hypotheses & Selected Event Evidence */}
-        <section className="lg:col-span-5 flex flex-col min-h-0 bg-[#111827]/40">
-          <div className="flex border-b border-[#263247] bg-[#111827] shrink-0">
+        {/* RIGHT PANE */}
+        <section className="lg:col-span-5 flex flex-col min-h-0 bg-[#F8FAFC]/60">
+          <div className="flex border-b border-[#E2E8F0] bg-white shrink-0">
             <button
               onClick={() => setRightTab("hypotheses")}
               className={`px-4 py-2.5 text-xs font-medium border-b-2 transition-colors flex items-center gap-1.5 ${
                 rightTab === "hypotheses"
-                  ? "border-[#6366F1] text-[#F8FAFC]"
-                  : "border-transparent text-[#94A3B8] hover:text-[#F8FAFC]"
+                  ? "border-[#4F46E5] text-[#0F172A]"
+                  : "border-transparent text-[#64748B] hover:text-[#0F172A]"
               }`}
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#6366F1]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#4F46E5]" />
               Investigation & Hypotheses
             </button>
             <button
               onClick={() => setRightTab("evidence")}
               className={`px-4 py-2.5 text-xs font-medium border-b-2 transition-colors flex items-center gap-1.5 ${
                 rightTab === "evidence"
-                  ? "border-[#6366F1] text-[#F8FAFC]"
-                  : "border-transparent text-[#94A3B8] hover:text-[#F8FAFC]"
+                  ? "border-[#4F46E5] text-[#0F172A]"
+                  : "border-transparent text-[#64748B] hover:text-[#0F172A]"
               }`}
             >
-              <Terminal className="w-3.5 h-3.5 text-[#94A3B8]" />
+              <Terminal className="w-3.5 h-3.5 text-[#64748B]" />
               Event Evidence
             </button>
           </div>
@@ -515,57 +496,55 @@ export function InvestigationWorkspacePage() {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <SeverityBadge severity={selectedEvent.severity} />
-                      <span className="font-mono text-xs text-[#818CF8]">
+                      <span className="font-mono text-xs font-medium text-[#4F46E5]">
                         {selectedEvent.original_filename}:{selectedEvent.line_number}
                       </span>
                     </div>
-                    <span className="font-mono text-[10px] text-[#64748B]">
-                      {selectedEvent.id}
-                    </span>
+                    <span className="font-mono text-[10px] text-[#64748B]">{selectedEvent.id}</span>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 text-xs bg-[#111827] border border-[#263247] rounded p-3">
+                  <div className="grid grid-cols-2 gap-2 text-xs tm-card rounded-lg p-3">
                     <div>
-                      <div className="text-[10px] text-[#94A3B8] uppercase">Timestamp (UTC)</div>
-                      <div className="font-mono text-[11px] mt-0.5">
+                      <div className="text-[10px] text-[#64748B] uppercase">Timestamp (UTC)</div>
+                      <div className="font-mono text-[11px] mt-0.5 text-[#0F172A]">
                         {selectedEvent.timestamp || selectedEvent.original_timestamp || "null"}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[10px] text-[#94A3B8] uppercase">Service</div>
-                      <div className="font-mono text-[11px] mt-0.5">
+                      <div className="text-[10px] text-[#64748B] uppercase">Service</div>
+                      <div className="font-mono text-[11px] mt-0.5 text-[#0F172A]">
                         {selectedEvent.service_name || "null"}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[10px] text-[#94A3B8] uppercase">Request ID</div>
-                      <div className="font-mono text-[11px] mt-0.5">
+                      <div className="text-[10px] text-[#64748B] uppercase">Request ID</div>
+                      <div className="font-mono text-[11px] mt-0.5 text-[#0F172A]">
                         {selectedEvent.request_id || "null"}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[10px] text-[#94A3B8] uppercase">Exception</div>
-                      <div className="font-mono text-[11px] mt-0.5 text-[#F87171]">
+                      <div className="text-[10px] text-[#64748B] uppercase">Exception</div>
+                      <div className="font-mono text-[11px] mt-0.5 text-[#DC2626]">
                         {selectedEvent.exception_type || "null"}
                       </div>
                     </div>
                   </div>
 
                   <div>
-                    <div className="text-[11px] font-mono uppercase text-[#94A3B8] mb-1.5">
+                    <div className="text-[11px] font-mono uppercase text-[#64748B] mb-1.5">
                       Original Source Log Entry
                     </div>
-                    <pre className="p-3 bg-[#0B0F19] border border-[#263247] rounded font-mono text-xs text-[#F8FAFC] whitespace-pre-wrap break-all">
+                    <pre className="p-3 bg-white border border-[#E2E8F0] rounded-lg font-mono text-xs text-[#0F172A] whitespace-pre-wrap break-all shadow-xs">
                       {selectedEvent.raw_log_text}
                     </pre>
                   </div>
 
                   {Object.keys(selectedEvent.parsed_fields || {}).length > 0 && (
                     <div>
-                      <div className="text-[11px] font-mono uppercase text-[#94A3B8] mb-1.5">
+                      <div className="text-[11px] font-mono uppercase text-[#64748B] mb-1.5">
                         Parsed Fields
                       </div>
-                      <pre className="p-3 bg-[#0B0F19] border border-[#263247] rounded font-mono text-[11px] text-[#94A3B8] overflow-x-auto">
+                      <pre className="p-3 bg-white border border-[#E2E8F0] rounded-lg font-mono text-[11px] text-[#475569] overflow-x-auto">
                         {JSON.stringify(selectedEvent.parsed_fields, null, 2)}
                       </pre>
                     </div>
@@ -577,55 +556,53 @@ export function InvestigationWorkspacePage() {
                 </div>
               )
             ) : !inv ? (
-              <div className="p-6 text-center bg-[#111827] border border-[#263247] rounded">
-                <p className="text-xs text-[#94A3B8]">
+              <div className="p-6 text-center tm-card rounded-xl">
+                <p className="text-xs text-[#64748B]">
                   No investigation has been run for this incident yet.
                 </p>
                 <button
                   onClick={handleRunInvestigation}
                   disabled={runningInv}
-                  className="mt-3 px-3 py-1.5 text-xs font-medium bg-[#6366F1] text-white rounded"
+                  className="mt-3 px-3.5 py-1.5 text-xs font-medium bg-[#4F46E5] text-white rounded-md tm-btn-primary"
                 >
                   Run AI Investigation
                 </button>
               </div>
             ) : (
               <div className="space-y-4">
-                {/* Summary */}
-                <div className="bg-[#111827] border border-[#263247] rounded p-3.5 space-y-2">
+                <div className="tm-card rounded-xl p-4 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-mono uppercase text-[#94A3B8]">
+                    <span className="text-[11px] font-mono uppercase text-[#64748B]">
                       Executive Summary
                     </span>
                     <span className="font-mono text-[10px] text-[#64748B]">
                       {inv.provider} / {inv.model_name}
                     </span>
                   </div>
-                  <p className="text-xs text-[#F8FAFC] leading-relaxed">{inv.summary}</p>
+                  <p className="text-xs text-[#0F172A] leading-relaxed">{inv.summary}</p>
                 </div>
 
                 {inv.validation_warnings.length > 0 && (
-                  <div className="p-2.5 bg-[#F59E0B]/10 border border-[#F59E0B]/30 rounded text-[11px] text-[#FCD34D]">
+                  <div className="p-2.5 bg-[#FFFBEB] border border-[#FDE68A] rounded-md text-[11px] text-[#B45309]">
                     {inv.validation_warnings.map((w, i) => (
                       <div key={i}>• {w}</div>
                     ))}
                   </div>
                 )}
 
-                {/* Insufficient Evidence or Hypotheses */}
                 {inv.insufficient_evidence || inv.hypotheses.length === 0 ? (
-                  <div className="p-4 bg-[#151D2E] border border-[#F59E0B]/30 rounded space-y-1.5">
-                    <div className="flex items-center gap-2 text-xs font-semibold text-[#F59E0B]">
+                  <div className="p-4 bg-[#FFFBEB] border border-[#FDE68A] rounded-xl space-y-1.5">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#B45309]">
                       <AlertTriangle className="w-4 h-4" />
                       Insufficient evidence to determine the root cause.
                     </div>
-                    <p className="text-xs text-[#94A3B8]">
+                    <p className="text-xs text-[#78350F]">
                       TraceMind will not fabricate root-cause claims without supporting log evidence.
                     </p>
                   </div>
                 ) : (
                   <div className="space-y-2.5">
-                    <div className="text-[11px] font-mono uppercase text-[#94A3B8]">
+                    <div className="text-[11px] font-mono uppercase text-[#64748B]">
                       Ranked Root-Cause Hypotheses
                     </div>
                     {inv.hypotheses.map((hyp: Hypothesis) => {
@@ -636,45 +613,42 @@ export function InvestigationWorkspacePage() {
                       return (
                         <div
                           key={hyp.id}
-                          className={`bg-[#111827] border rounded transition-colors ${
-                            hyp.rank === 1 ? "border-[#6366F1]/50" : "border-[#263247]"
+                          className={`tm-card rounded-xl transition-all ${
+                            hyp.rank === 1 ? "border-[#C7D2FE]" : ""
                           }`}
                         >
                           <button
                             type="button"
                             onClick={() => setExpandedHypId(open ? null : hyp.id)}
-                            className="w-full p-3 text-left flex items-start justify-between gap-2"
+                            className="w-full p-3.5 text-left flex items-start justify-between gap-2"
                           >
                             <div className="space-y-1">
                               <div className="flex items-center gap-2">
-                                <span className="font-mono text-[11px] px-1.5 py-0.5 bg-[#151D2E] border border-[#263247] rounded text-[#818CF8]">
+                                <span className="font-mono text-[11px] px-1.5 py-0.5 bg-[#EEF2FF] border border-[#C7D2FE] rounded text-[#4F46E5] font-medium">
                                   #{hyp.rank}
                                 </span>
                                 <SeverityBadge severity={hyp.confidence} />
-                                <span className="text-[11px] font-mono text-[#94A3B8]">
+                                <span className="text-[11px] font-mono text-[#64748B]">
                                   {sup.length} supporting · {con.length} contradicting
                                 </span>
                               </div>
-                              <div className="text-xs font-semibold text-[#F8FAFC]">
+                              <div className="text-xs font-semibold text-[#0F172A]">
                                 {hyp.title}
                               </div>
                             </div>
                             {open ? (
-                              <ChevronDown className="w-4 h-4 text-[#94A3B8] shrink-0" />
+                              <ChevronDown className="w-4 h-4 text-[#64748B] shrink-0" />
                             ) : (
-                              <ChevronRight className="w-4 h-4 text-[#94A3B8] shrink-0" />
+                              <ChevronRight className="w-4 h-4 text-[#64748B] shrink-0" />
                             )}
                           </button>
 
                           {open && (
-                            <div className="px-3 pb-3 pt-1 border-t border-[#263247] space-y-3 text-xs">
-                              <p className="text-[#94A3B8] leading-relaxed">
-                                {hyp.reasoning_summary}
-                              </p>
+                            <div className="px-3.5 pb-3.5 pt-2 border-t border-[#E2E8F0] space-y-3 text-xs">
+                              <p className="text-[#475569] leading-relaxed">{hyp.reasoning_summary}</p>
 
-                              {/* Supporting Evidence */}
                               <div>
-                                <div className="text-[10px] font-mono uppercase text-[#22C55E] mb-1">
+                                <div className="text-[10px] font-mono uppercase text-[#15803D] mb-1">
                                   Supporting Evidence ({sup.length})
                                 </div>
                                 <div className="space-y-1.5">
@@ -683,15 +657,15 @@ export function InvestigationWorkspacePage() {
                                       key={ev.id}
                                       type="button"
                                       onClick={() => handleJumpToEvent(ev.event_id)}
-                                      className="w-full text-left p-2 bg-[#0B0F19] hover:bg-[#151D2E] border border-[#263247] rounded block"
+                                      className="w-full text-left p-2.5 bg-[#F8FAFC] hover:bg-[#EEF2FF]/60 border border-[#E2E8F0] hover:border-[#C7D2FE] rounded-md block transition-colors"
                                     >
-                                      <div className="font-mono text-[11px] text-[#818CF8]">
+                                      <div className="font-mono text-[11px] text-[#4F46E5] font-medium">
                                         {ev.source_filename}:{ev.line_number}
                                       </div>
-                                      <div className="font-mono text-[11px] text-[#F8FAFC] truncate mt-0.5">
+                                      <div className="font-mono text-[11px] text-[#0F172A] truncate mt-0.5">
                                         {ev.log_excerpt}
                                       </div>
-                                      <div className="text-[11px] text-[#94A3B8] mt-0.5">
+                                      <div className="text-[11px] text-[#64748B] mt-0.5">
                                         {ev.relationship_note}
                                       </div>
                                     </button>
@@ -699,10 +673,9 @@ export function InvestigationWorkspacePage() {
                                 </div>
                               </div>
 
-                              {/* Contradicting Evidence */}
                               {con.length > 0 && (
                                 <div>
-                                  <div className="text-[10px] font-mono uppercase text-[#F59E0B] mb-1">
+                                  <div className="text-[10px] font-mono uppercase text-[#B45309] mb-1">
                                     Contradicting Evidence ({con.length})
                                   </div>
                                   <div className="space-y-1.5">
@@ -711,15 +684,15 @@ export function InvestigationWorkspacePage() {
                                         key={ev.id}
                                         type="button"
                                         onClick={() => handleJumpToEvent(ev.event_id)}
-                                        className="w-full text-left p-2 bg-[#0B0F19] hover:bg-[#151D2E] border border-[#263247] rounded block"
+                                        className="w-full text-left p-2.5 bg-[#FFFBEB]/60 hover:bg-[#FFFBEB] border border-[#FDE68A] rounded-md block transition-colors"
                                       >
-                                        <div className="font-mono text-[11px] text-[#F59E0B]">
+                                        <div className="font-mono text-[11px] text-[#B45309] font-medium">
                                           {ev.source_filename}:{ev.line_number}
                                         </div>
-                                        <div className="font-mono text-[11px] text-[#F8FAFC] truncate mt-0.5">
+                                        <div className="font-mono text-[11px] text-[#0F172A] truncate mt-0.5">
                                           {ev.log_excerpt}
                                         </div>
-                                        <div className="text-[11px] text-[#94A3B8] mt-0.5">
+                                        <div className="text-[11px] text-[#78350F] mt-0.5">
                                           {ev.relationship_note}
                                         </div>
                                       </button>
@@ -728,13 +701,12 @@ export function InvestigationWorkspacePage() {
                                 </div>
                               )}
 
-                              {/* Verification & Regression Tests */}
                               {hyp.verification_steps.length > 0 && (
                                 <div>
-                                  <div className="text-[10px] font-mono uppercase text-[#94A3B8] mb-1">
+                                  <div className="text-[10px] font-mono uppercase text-[#64748B] mb-1">
                                     Verification Steps
                                   </div>
-                                  <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-[#CBD5E1]">
+                                  <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-[#334155]">
                                     {hyp.verification_steps.map((s, i) => (
                                       <li key={i}>{s}</li>
                                     ))}
@@ -744,10 +716,10 @@ export function InvestigationWorkspacePage() {
 
                               {hyp.regression_tests.length > 0 && (
                                 <div>
-                                  <div className="text-[10px] font-mono uppercase text-[#94A3B8] mb-1">
+                                  <div className="text-[10px] font-mono uppercase text-[#64748B] mb-1">
                                     Candidate Regression Tests
                                   </div>
-                                  <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-[#CBD5E1]">
+                                  <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-[#334155]">
                                     {hyp.regression_tests.map((t, i) => (
                                       <li key={i}>{t}</li>
                                     ))}
@@ -762,21 +734,20 @@ export function InvestigationWorkspacePage() {
                   </div>
                 )}
 
-                {/* Recommendations */}
                 {inv.recommendations.length > 0 && (
-                  <div className="bg-[#111827] border border-[#263247] rounded p-3.5 space-y-2.5">
-                    <div className="text-[11px] font-mono uppercase text-[#94A3B8]">
+                  <div className="tm-card rounded-xl p-4 space-y-2.5">
+                    <div className="text-[11px] font-mono uppercase text-[#64748B]">
                       Recommended Actions & Regression Tests
                     </div>
                     {inv.recommendations.map((rec) => (
-                      <div key={rec.id} className="p-2.5 bg-[#0B0F19] border border-[#263247] rounded text-xs">
+                      <div key={rec.id} className="p-3 bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg text-xs">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-medium text-[#F8FAFC]">{rec.title}</span>
+                          <span className="font-medium text-[#0F172A]">{rec.title}</span>
                           <SeverityBadge severity={rec.priority} />
                         </div>
-                        <p className="text-[#94A3B8] text-[11px] mt-1">{rec.description}</p>
+                        <p className="text-[#475569] text-[11px] mt-1">{rec.description}</p>
                         {rec.suggested_command_or_test && (
-                          <pre className="mt-1.5 p-1.5 bg-[#111827] border border-[#263247] rounded font-mono text-[10px] text-[#818CF8] overflow-x-auto">
+                          <pre className="mt-1.5 p-2 bg-white border border-[#E2E8F0] rounded font-mono text-[10px] text-[#4F46E5] overflow-x-auto">
                             {rec.suggested_command_or_test}
                           </pre>
                         )}
@@ -785,13 +756,12 @@ export function InvestigationWorkspacePage() {
                   </div>
                 )}
 
-                {/* Limitations */}
                 {inv.limitations.length > 0 && (
-                  <div className="bg-[#111827] border border-[#263247] rounded p-3.5">
-                    <div className="text-[11px] font-mono uppercase text-[#94A3B8] mb-1.5">
+                  <div className="tm-card rounded-xl p-4">
+                    <div className="text-[11px] font-mono uppercase text-[#64748B] mb-1.5">
                       Uncertainty & Limitations
                     </div>
-                    <ul className="space-y-1 text-[11px] text-[#94A3B8]">
+                    <ul className="space-y-1 text-[11px] text-[#475569]">
                       {inv.limitations.map((lim, i) => (
                         <li key={i}>• {lim}</li>
                       ))}
@@ -799,32 +769,26 @@ export function InvestigationWorkspacePage() {
                   </div>
                 )}
 
-                {/* Engineer Feedback */}
-                <form
-                  onSubmit={handleFeedback}
-                  className="bg-[#111827] border border-[#263247] rounded p-3.5 space-y-2.5"
-                >
-                  <div className="text-[11px] font-mono uppercase text-[#94A3B8]">
+                <form onSubmit={handleFeedback} className="tm-card rounded-xl p-4 space-y-2.5">
+                  <div className="text-[11px] font-mono uppercase text-[#64748B]">
                     Investigation Feedback
                   </div>
                   {feedbackSent ? (
-                    <div className="flex items-center gap-1.5 text-xs text-[#22C55E]">
+                    <div className="flex items-center gap-1.5 text-xs text-[#15803D]">
                       <CheckCircle2 className="w-4 h-4" /> Feedback recorded.
                     </div>
                   ) : (
                     <>
                       <div className="flex items-center gap-3 text-xs">
                         <label className="flex items-center gap-1.5">
-                          <span className="text-[#94A3B8]">Rating:</span>
+                          <span className="text-[#475569]">Rating:</span>
                           <select
                             value={rating}
                             onChange={(e) => setRating(Number(e.target.value))}
-                            className="px-2 py-1 bg-[#0B0F19] border border-[#263247] rounded"
+                            className="px-2 py-1 bg-[#F8FAFC] border border-[#E2E8F0] rounded text-[#0F172A]"
                           >
                             {[5, 4, 3, 2, 1].map((n) => (
-                              <option key={n} value={n}>
-                                {n} / 5
-                              </option>
+                              <option key={n} value={n}>{n} / 5</option>
                             ))}
                           </select>
                         </label>
@@ -834,7 +798,7 @@ export function InvestigationWorkspacePage() {
                             checked={accurate}
                             onChange={(e) => setAccurate(e.target.checked)}
                           />
-                          <span className="text-[#94A3B8]">Root cause accurate</span>
+                          <span className="text-[#475569]">Root cause accurate</span>
                         </label>
                       </div>
                       <div className="flex gap-2">
@@ -843,11 +807,11 @@ export function InvestigationWorkspacePage() {
                           value={comment}
                           onChange={(e) => setComment(e.target.value)}
                           placeholder="Optional engineering notes..."
-                          className="flex-1 px-2.5 py-1 text-xs bg-[#0B0F19] border border-[#263247] rounded"
+                          className="flex-1 px-2.5 py-1.5 text-xs bg-[#F8FAFC] border border-[#E2E8F0] rounded-md text-[#0F172A]"
                         />
                         <button
                           type="submit"
-                          className="px-3 py-1 text-xs bg-[#151D2E] hover:bg-[#1E293B] border border-[#263247] rounded"
+                          className="px-3 py-1.5 text-xs bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] rounded-md text-[#0F172A] tm-btn-secondary"
                         >
                           Submit
                         </button>

@@ -11,11 +11,13 @@ import {
   YAxis,
 } from "recharts";
 import {
+  ArrowRight,
   ArrowUpRight,
   Cpu,
   Database,
   FileCode2,
   Plus,
+  Radio,
   Search,
   Sparkles,
   Trash2,
@@ -32,8 +34,8 @@ import { SeverityBadge, StatusBadge } from "../components/StatusBadge";
 const SEV_COLORS: Record<string, string> = {
   CRITICAL: "#EF4444",
   HIGH: "#F59E0B",
-  MEDIUM: "#6366F1",
-  LOW: "#64748B",
+  MEDIUM: "#4F46E5",
+  LOW: "#94A3B8",
 };
 
 export function DashboardPage() {
@@ -115,424 +117,413 @@ export function DashboardPage() {
     return matchesSearch && matchesSev;
   });
 
+  const spotlight =
+    (data?.recent_incidents || []).find((i) => i.severity === "CRITICAL") ||
+    data?.recent_incidents?.[0] ||
+    null;
+
   const totalSev = (data?.severity_distribution || []).reduce((acc, s) => acc + s.count, 0);
 
   return (
-    <div className="min-h-screen flex flex-col">
-      {/* Top Bar */}
-      <header className="h-14 px-6 border-b border-white/[0.06] bg-[#0E121B]/80 backdrop-blur-sm flex items-center justify-between gap-4 sticky top-0 z-20">
-        <div className="flex items-center gap-3">
-          <h1 className="text-[15px] font-semibold tracking-[-0.02em] text-[#F8FAFC]">
-            Operations Overview
-          </h1>
-          <span
-            className={`inline-flex items-center gap-1.5 px-2 py-0.5 text-[10px] font-mono tracking-[0.06em] rounded-sm border ${
-              wsConnected
-                ? "bg-[#22C55E]/10 text-[#4ADE80] border-[#22C55E]/25"
-                : "bg-white/[0.03] text-[#64748B] border-white/[0.06]"
-            }`}
-          >
-            <span
-              className={`w-1.5 h-1.5 rounded-full ${
-                wsConnected ? "bg-[#4ADE80] animate-pulse" : "bg-[#64748B]"
-              }`}
-            />
-            {wsConnected ? "LIVE" : "OFFLINE"}
-          </span>
+    <div className="px-4 lg:px-8 py-6 space-y-6">
+      {error && (
+        <div className="p-3 text-xs bg-[#FEF2F2] border border-[#FECACA] text-[#B91C1C] rounded-md">
+          {error}
         </div>
+      )}
 
-        <div className="flex items-center gap-2.5">
-          <button
-            onClick={handleLoadDemo}
-            disabled={loadingDemo}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[#151C2C] hover:bg-[#1C2538] text-[#CBD5E1] border border-white/[0.08] rounded transition-colors disabled:opacity-50"
-          >
-            <Database className="w-3.5 h-3.5 text-[#818CF8]" />
-            {loadingDemo ? "Loading..." : "Load Demo Scenario"}
-          </button>
-          <Link
-            to="/new"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[#6366F1] hover:bg-[#5558E6] text-white rounded transition-colors"
-          >
-            <Plus className="w-3.5 h-3.5" />
-            New Investigation
-          </Link>
-        </div>
-      </header>
-
-      <div className="p-6 space-y-5 flex-1">
-        {error && (
-          <div className="p-3 text-xs bg-[#EF4444]/10 border border-[#EF4444]/25 text-[#FCA5A5] rounded">
-            {error}
-          </div>
-        )}
-
-        {/* Precision KPI Strip */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 bg-[#0E121B] border border-white/[0.06] rounded-md divide-y lg:divide-y-0 lg:divide-x divide-white/[0.06]">
-          <div className="p-4 flex flex-col justify-between">
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-mono uppercase tracking-[0.08em] text-[#64748B]">
-                Total Incidents
+      {/* Top Hero Command Split */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
+        <div className="xl:col-span-7 tm-card rounded-xl p-6 flex flex-col justify-between">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <span
+                className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[10px] font-mono tracking-[0.06em] rounded-full border ${
+                  wsConnected
+                    ? "bg-[#F0FDF4] text-[#15803D] border-[#BBF7D0]"
+                    : "bg-[#F1F5F9] text-[#64748B] border-[#E2E8F0]"
+                }`}
+              >
+                <Radio className={`w-3 h-3 ${wsConnected ? "animate-pulse" : ""}`} />
+                {wsConnected ? "LIVE TELEMETRY" : "OFFLINE"}
               </span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#64748B]" />
+              <span className="text-[11px] font-mono text-[#64748B]">
+                Operations Overview
+              </span>
             </div>
-            <div className="mt-2 flex items-baseline justify-between">
-              <span className="text-2xl font-mono font-semibold tabular-nums tracking-[-0.02em] text-[#F8FAFC]">
+
+            <button
+              onClick={handleLoadDemo}
+              disabled={loadingDemo}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-medium bg-[#F8FAFC] hover:bg-white text-[#334155] border border-[#E2E8F0] rounded-md tm-btn-secondary disabled:opacity-50"
+            >
+              <Database className="w-3.5 h-3.5 text-[#4F46E5]" />
+              {loadingDemo ? "Loading..." : "Load Demo Scenario"}
+            </button>
+          </div>
+
+          {spotlight ? (
+            <div className="mt-5 space-y-3">
+              <div className="flex items-center gap-2.5">
+                <span className="font-mono text-xs font-medium text-[#4F46E5]">
+                  {spotlight.incident_code}
+                </span>
+                <SeverityBadge severity={spotlight.severity} />
+                <StatusBadge status={spotlight.status} />
+              </div>
+              <h1 className="text-xl font-semibold tracking-[-0.025em] text-[#0F172A]">
+                {spotlight.title}
+              </h1>
+              <p className="text-xs text-[#475569] max-w-2xl leading-relaxed">
+                {spotlight.description ||
+                  `${spotlight.file_count} log file(s) and ${spotlight.event_count} normalized events ready for root-cause inspection.`}
+              </p>
+              <div className="pt-2 flex flex-wrap items-center gap-3">
+                <Link
+                  to={`/incidents/${spotlight.id}/investigation`}
+                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium bg-[#4F46E5] hover:bg-[#4338CA] text-white rounded-md tm-btn-primary"
+                >
+                  Open Diagnostic Workspace
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <Link
+                  to={`/incidents/${spotlight.id}`}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] text-[#334155] rounded-md tm-btn-secondary"
+                >
+                  Inspect Files & Patterns
+                </Link>
+              </div>
+            </div>
+          ) : (
+            <div className="mt-5 space-y-3">
+              <h1 className="text-xl font-semibold tracking-[-0.025em] text-[#0F172A]">
+                Production Incident Investigator
+              </h1>
+              <p className="text-xs text-[#475569] max-w-xl leading-relaxed">
+                Upload application logs (.log, .txt, .jsonl, .json) or stream live events to
+                generate evidence-grounded root-cause hypotheses.
+              </p>
+              <div className="pt-2 flex items-center gap-3">
+                <Link
+                  to="/new"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium bg-[#4F46E5] hover:bg-[#4338CA] text-white rounded-md tm-btn-primary"
+                >
+                  <Plus className="w-3.5 h-3.5" /> Create First Incident
+                </Link>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* 2x2 Bento Telemetry Cluster */}
+        <div className="xl:col-span-5 grid grid-cols-2 gap-3.5">
+          <div className="tm-card-interactive rounded-xl p-4 flex flex-col justify-between border-t-2 border-t-[#94A3B8]">
+            <span className="text-[10px] font-mono uppercase tracking-[0.08em] text-[#64748B]">
+              Total Incidents
+            </span>
+            <div className="mt-3 flex items-baseline justify-between">
+              <span className="text-3xl font-mono font-semibold tabular-nums tracking-[-0.03em] text-[#0F172A]">
                 {loading ? "—" : data?.stats.total_incidents ?? 0}
               </span>
-              <span className="text-[11px] text-[#64748B]">tracked</span>
+              <span className="text-[11px] font-mono text-[#64748B]">recorded</span>
             </div>
           </div>
 
-          <div className="p-4 flex flex-col justify-between">
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-mono uppercase tracking-[0.08em] text-[#64748B]">
-                Active Investigations
-              </span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#6366F1]" />
-            </div>
-            <div className="mt-2 flex items-baseline justify-between">
-              <span className="text-2xl font-mono font-semibold tabular-nums tracking-[-0.02em] text-[#A5B4FC]">
+          <div className="tm-card-interactive rounded-xl p-4 flex flex-col justify-between border-t-2 border-t-[#4F46E5]">
+            <span className="text-[10px] font-mono uppercase tracking-[0.08em] text-[#64748B]">
+              Active Investigations
+            </span>
+            <div className="mt-3 flex items-baseline justify-between">
+              <span className="text-3xl font-mono font-semibold tabular-nums tracking-[-0.03em] text-[#4F46E5]">
                 {loading ? "—" : data?.stats.active_investigations ?? 0}
               </span>
-              <span className="text-[11px] text-[#64748B]">open / active</span>
+              <span className="text-[11px] font-mono text-[#4F46E5]/80">in progress</span>
             </div>
           </div>
 
-          <div className="p-4 flex flex-col justify-between">
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-mono uppercase tracking-[0.08em] text-[#64748B]">
-                Resolved
-              </span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" />
-            </div>
-            <div className="mt-2 flex items-baseline justify-between">
-              <span className="text-2xl font-mono font-semibold tabular-nums tracking-[-0.02em] text-[#4ADE80]">
+          <div className="tm-card-interactive rounded-xl p-4 flex flex-col justify-between border-t-2 border-t-[#16A34A]">
+            <span className="text-[10px] font-mono uppercase tracking-[0.08em] text-[#64748B]">
+              Resolved
+            </span>
+            <div className="mt-3 flex items-baseline justify-between">
+              <span className="text-3xl font-mono font-semibold tabular-nums tracking-[-0.03em] text-[#15803D]">
                 {loading ? "—" : data?.stats.resolved_incidents ?? 0}
               </span>
-              <span className="text-[11px] text-[#64748B]">closed / fixed</span>
+              <span className="text-[11px] font-mono text-[#16A34A]">closed</span>
             </div>
           </div>
 
-          <div className="p-4 flex flex-col justify-between">
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-mono uppercase tracking-[0.08em] text-[#64748B]">
-                Critical Severity
-              </span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444]" />
-            </div>
-            <div className="mt-2 flex items-baseline justify-between">
-              <span className="text-2xl font-mono font-semibold tabular-nums tracking-[-0.02em] text-[#FCA5A5]">
+          <div className="tm-card-interactive rounded-xl p-4 flex flex-col justify-between border-t-2 border-t-[#DC2626]">
+            <span className="text-[10px] font-mono uppercase tracking-[0.08em] text-[#64748B]">
+              Critical Severity
+            </span>
+            <div className="mt-3 flex items-baseline justify-between">
+              <span className="text-3xl font-mono font-semibold tabular-nums tracking-[-0.03em] text-[#B91C1C]">
                 {loading ? "—" : data?.stats.critical_incidents ?? 0}
               </span>
-              <span className="text-[11px] text-[#64748B]">high impact</span>
+              <span className="text-[11px] font-mono text-[#DC2626]">high impact</span>
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Empty State */}
-        {!loading && data && data.stats.total_incidents === 0 ? (
-          <div className="bg-[#0E121B] border border-white/[0.06] rounded-md p-12 text-center">
-            <Sparkles className="w-8 h-8 text-[#818CF8] mx-auto mb-3" />
-            <h2 className="text-sm font-semibold tracking-[-0.01em] text-[#F8FAFC]">
-              No incidents recorded yet
-            </h2>
-            <p className="text-xs text-[#8B95A7] max-w-md mx-auto mt-1.5 leading-relaxed">
-              Upload application logs (.log, .txt, .jsonl, .json) to start an
-              evidence-grounded investigation, or load the built-in demo scenario.
-            </p>
-            <div className="mt-5 flex items-center justify-center gap-3">
-              <button
-                onClick={handleLoadDemo}
-                disabled={loadingDemo}
-                className="px-3.5 py-2 text-xs font-medium bg-[#151C2C] hover:bg-[#1C2538] border border-white/[0.08] rounded text-[#F8FAFC]"
-              >
-                {loadingDemo ? "Loading..." : "Load Demo Incidents"}
-              </button>
-              <Link
-                to="/new"
-                className="px-3.5 py-2 text-xs font-medium bg-[#6366F1] hover:bg-[#5558E6] rounded text-white"
-              >
-                Create First Incident
-              </Link>
+      {/* Main Split */}
+      {!loading && data && data.stats.total_incidents === 0 ? (
+        <div className="tm-card rounded-xl p-10 text-center">
+          <Sparkles className="w-7 h-7 text-[#4F46E5] mx-auto mb-2.5" />
+          <p className="text-xs text-[#475569]">
+            No incidents yet. Use <strong>New Investigation</strong> or <strong>Load Demo Scenario</strong> above to begin.
+          </p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
+          {/* Incident Stream */}
+          <div className="xl:col-span-8 tm-card rounded-xl flex flex-col overflow-hidden">
+            <div className="px-4 py-3 border-b border-[#E2E8F0] bg-[#F8FAFC]/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+              <div className="flex items-center gap-2">
+                <h2 className="text-[11px] font-mono uppercase tracking-[0.08em] text-[#475569]">
+                  Incident Stream
+                </h2>
+                <span className="text-[10px] font-mono px-1.5 py-0.5 bg-[#E2E8F0]/70 rounded text-[#475569]">
+                  {filteredIncidents.length}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <div className="relative">
+                  <Search className="w-3.5 h-3.5 text-[#94A3B8] absolute left-2.5 top-2" />
+                  <input
+                    type="text"
+                    placeholder="Filter incidents..."
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    className="pl-8 pr-2.5 py-1 text-xs bg-white border border-[#E2E8F0] rounded-md text-[#0F172A] placeholder-[#94A3B8] focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/15 transition-all"
+                  />
+                </div>
+                <select
+                  value={sevFilter}
+                  onChange={(e) => setSevFilter(e.target.value)}
+                  className="px-2.5 py-1 text-xs bg-white border border-[#E2E8F0] rounded-md text-[#334155] focus:outline-none focus:border-[#4F46E5]"
+                >
+                  <option value="">All Severities</option>
+                  <option value="CRITICAL">CRITICAL</option>
+                  <option value="HIGH">HIGH</option>
+                  <option value="MEDIUM">MEDIUM</option>
+                  <option value="LOW">LOW</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="divide-y divide-[#F1F5F9]">
+              {filteredIncidents.map((inc) => {
+                const leftBar =
+                  inc.severity === "CRITICAL"
+                    ? "border-l-[#EF4444]"
+                    : inc.severity === "HIGH"
+                    ? "border-l-[#F59E0B]"
+                    : inc.severity === "MEDIUM"
+                    ? "border-l-[#4F46E5]"
+                    : "border-l-[#CBD5E1]";
+
+                return (
+                  <div
+                    key={inc.id}
+                    onClick={() => navigate(`/incidents/${inc.id}/investigation`)}
+                    className={`group px-4 py-3.5 border-l-2 ${leftBar} hover:bg-[#F8FAFC] cursor-pointer transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3`}
+                  >
+                    <div className="min-w-0 space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-mono text-[11px] font-medium text-[#4F46E5]">
+                          {inc.incident_code}
+                        </span>
+                        <span className="font-medium text-xs sm:text-[13px] text-[#0F172A] truncate">
+                          {inc.title}
+                        </span>
+                        <SeverityBadge severity={inc.severity} />
+                        <StatusBadge status={inc.status} />
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-[#64748B]">
+                        <span>{new Date(inc.created_at).toLocaleString()}</span>
+                        <span>·</span>
+                        <span>{inc.file_count} files / {inc.event_count} events</span>
+                        {inc.affected_services.slice(0, 3).map((svc) => (
+                          <span
+                            key={svc}
+                            className="px-1.5 py-0.5 text-[10px] bg-[#F1F5F9] border border-[#E2E8F0] rounded-sm text-[#475569]"
+                          >
+                            {svc}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2 shrink-0">
+                      <Link
+                        to={`/incidents/${inc.id}/investigation`}
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium text-[#4F46E5] hover:text-white bg-[#EEF2FF] hover:bg-[#4F46E5] border border-[#C7D2FE] rounded-md transition-all duration-150"
+                      >
+                        Investigate <ArrowUpRight className="w-3 h-3" />
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={(e) => handleDelete(e, inc.id)}
+                        title="Delete incident"
+                        className="p-1.5 text-[#94A3B8] hover:text-[#DC2626] opacity-0 group-hover:opacity-100 transition-all"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
-        ) : (
-          <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
-            {/* Left 8 Columns: Recent Incidents Table */}
-            <div className="xl:col-span-8 bg-[#0E121B] border border-white/[0.06] rounded-md flex flex-col">
-              <div className="px-4 py-3 border-b border-white/[0.06] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-                <div className="flex items-center gap-2">
-                  <h2 className="text-[11px] font-mono uppercase tracking-[0.08em] text-[#94A3B8]">
-                    Recent Incidents
-                  </h2>
-                  <span className="text-[10px] font-mono px-1.5 py-0.5 bg-white/[0.04] rounded text-[#64748B]">
-                    {filteredIncidents.length}
-                  </span>
-                </div>
 
-                <div className="flex items-center gap-2">
-                  <div className="relative">
-                    <Search className="w-3.5 h-3.5 text-[#64748B] absolute left-2.5 top-2" />
-                    <input
-                      type="text"
-                      placeholder="Filter incidents..."
-                      value={search}
-                      onChange={(e) => setSearch(e.target.value)}
-                      className="pl-8 pr-2.5 py-1 text-xs bg-[#090B10] border border-white/[0.06] rounded text-[#F8FAFC] placeholder-[#64748B] focus:outline-none focus:border-[#6366F1]"
-                    />
-                  </div>
-                  <select
-                    value={sevFilter}
-                    onChange={(e) => setSevFilter(e.target.value)}
-                    className="px-2.5 py-1 text-xs bg-[#090B10] border border-white/[0.06] rounded text-[#CBD5E1] focus:outline-none"
-                  >
-                    <option value="">All Severities</option>
-                    <option value="CRITICAL">CRITICAL</option>
-                    <option value="HIGH">HIGH</option>
-                    <option value="MEDIUM">MEDIUM</option>
-                    <option value="LOW">LOW</option>
-                  </select>
-                </div>
+          {/* Right Telemetry Dock */}
+          <div className="xl:col-span-4 space-y-5">
+            <div className="tm-card rounded-xl p-4">
+              <div className="flex items-center justify-between mb-3">
+                <h2 className="text-[11px] font-mono uppercase tracking-[0.08em] text-[#475569]">
+                  Severity Distribution
+                </h2>
+                <span className="text-[10px] font-mono text-[#64748B] tabular-nums">
+                  {totalSev} total
+                </span>
               </div>
 
-              <div className="overflow-x-auto flex-1">
-                <table className="w-full text-left border-collapse">
-                  <thead>
-                    <tr className="border-b border-white/[0.06] text-[10px] font-mono uppercase tracking-[0.06em] text-[#64748B] bg-[#0B0E15]">
-                      <th className="py-2.5 px-4">Incident</th>
-                      <th className="py-2.5 px-3">Services</th>
-                      <th className="py-2.5 px-3">Severity</th>
-                      <th className="py-2.5 px-3">Status</th>
-                      <th className="py-2.5 px-3">Telemetry</th>
-                      <th className="py-2.5 px-4 text-right">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-white/[0.04] text-xs">
-                    {filteredIncidents.map((inc) => (
-                      <tr
-                        key={inc.id}
-                        onClick={() => navigate(`/incidents/${inc.id}/investigation`)}
-                        className="group hover:bg-white/[0.025] cursor-pointer transition-colors"
-                      >
-                        <td className="py-3 px-4">
-                          <div className="flex items-center gap-2">
-                            <span className="font-mono text-[11px] text-[#818CF8]">
-                              {inc.incident_code}
-                            </span>
-                            <span className="font-medium text-[#F8FAFC] truncate max-w-[260px]">
-                              {inc.title}
-                            </span>
-                          </div>
-                          <div className="text-[10px] font-mono text-[#64748B] mt-0.5">
-                            {new Date(inc.created_at).toLocaleString()}
-                          </div>
-                        </td>
-                        <td className="py-3 px-3">
-                          <div className="flex flex-wrap gap-1 max-w-[180px]">
-                            {inc.affected_services.slice(0, 2).map((svc) => (
-                              <span
-                                key={svc}
-                                className="px-1.5 py-0.5 text-[10px] font-mono bg-white/[0.03] border border-white/[0.06] rounded-sm text-[#94A3B8]"
-                              >
-                                {svc}
-                              </span>
-                            ))}
-                            {inc.affected_services.length > 2 && (
-                              <span className="text-[10px] font-mono text-[#64748B]">
-                                +{inc.affected_services.length - 2}
-                              </span>
-                            )}
-                            {inc.affected_services.length === 0 && (
-                              <span className="text-[#475569]">—</span>
-                            )}
-                          </div>
-                        </td>
-                        <td className="py-3 px-3 whitespace-nowrap">
-                          <SeverityBadge severity={inc.severity} />
-                        </td>
-                        <td className="py-3 px-3 whitespace-nowrap">
-                          <StatusBadge status={inc.status} />
-                        </td>
-                        <td className="py-3 px-3 font-mono text-[11px] text-[#94A3B8] tabular-nums whitespace-nowrap">
-                          {inc.file_count}f · {inc.event_count} ev
-                        </td>
-                        <td className="py-3 px-4 whitespace-nowrap text-right">
-                          <div className="inline-flex items-center gap-2">
-                            <Link
-                              to={`/incidents/${inc.id}/investigation`}
-                              onClick={(e) => e.stopPropagation()}
-                              className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium text-[#A5B4FC] hover:text-white bg-[#6366F1]/10 hover:bg-[#6366F1]/25 border border-[#6366F1]/25 rounded transition-colors"
-                            >
-                              Open <ArrowUpRight className="w-3 h-3" />
-                            </Link>
-                            <button
-                              type="button"
-                              onClick={(e) => handleDelete(e, inc.id)}
-                              title="Delete incident"
-                              className="p-1 text-[#64748B] hover:text-[#FCA5A5] opacity-0 group-hover:opacity-100 transition-opacity"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            {/* Right 4 Columns: Telemetry & Activity */}
-            <div className="xl:col-span-4 space-y-5">
-              {/* Severity Distribution */}
-              <div className="bg-[#0E121B] border border-white/[0.06] rounded-md p-4">
-                <div className="flex items-center justify-between mb-3">
-                  <h2 className="text-[11px] font-mono uppercase tracking-[0.08em] text-[#94A3B8]">
-                    Severity Distribution
-                  </h2>
-                  <span className="text-[10px] font-mono text-[#64748B] tabular-nums">
-                    {totalSev} total
-                  </span>
-                </div>
-
-                {/* Proportional Segmented Bar */}
-                {totalSev > 0 && (
-                  <div className="h-1.5 w-full rounded-full overflow-hidden flex bg-white/[0.04] mb-3">
-                    {(data?.severity_distribution || []).map((entry) =>
-                      entry.count > 0 ? (
-                        <div
-                          key={entry.severity}
-                          style={{
-                            width: `${(entry.count / totalSev) * 100}%`,
-                            backgroundColor: SEV_COLORS[entry.severity] || "#6366F1",
-                          }}
-                          title={`${entry.severity}: ${entry.count}`}
-                        />
-                      ) : null
-                    )}
-                  </div>
-                )}
-
-                <div className="h-36">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={data?.severity_distribution || []}>
-                      <CartesianGrid
-                        strokeDasharray="3 3"
-                        vertical={false}
-                        stroke="rgba(255,255,255,0.04)"
-                      />
-                      <XAxis
-                        dataKey="severity"
-                        tick={{ fill: "#64748B", fontSize: 10 }}
-                        axisLine={{ stroke: "rgba(255,255,255,0.06)" }}
-                        tickLine={false}
-                      />
-                      <YAxis
-                        allowDecimals={false}
-                        tick={{ fill: "#64748B", fontSize: 10 }}
-                        axisLine={false}
-                        tickLine={false}
-                        width={22}
-                      />
-                      <Tooltip
-                        cursor={{ fill: "rgba(255,255,255,0.02)" }}
-                        contentStyle={{
-                          backgroundColor: "#151C2C",
-                          borderColor: "rgba(255,255,255,0.1)",
-                          fontSize: "11px",
-                          color: "#F8FAFC",
-                          borderRadius: "4px",
+              {totalSev > 0 && (
+                <div className="h-1.5 w-full rounded-full overflow-hidden flex bg-[#F1F5F9] mb-3">
+                  {(data?.severity_distribution || []).map((entry) =>
+                    entry.count > 0 ? (
+                      <div
+                        key={entry.severity}
+                        style={{
+                          width: `${(entry.count / totalSev) * 100}%`,
+                          backgroundColor: SEV_COLORS[entry.severity] || "#4F46E5",
                         }}
                       />
-                      <Bar dataKey="count" radius={[2, 2, 0, 0]} maxBarSize={36}>
-                        {(data?.severity_distribution || []).map((entry) => (
-                          <Cell
-                            key={entry.severity}
-                            fill={SEV_COLORS[entry.severity] || "#6366F1"}
-                          />
-                        ))}
-                      </Bar>
-                    </BarChart>
-                  </ResponsiveContainer>
-                </div>
-              </div>
-
-              {/* AI Investigation Activity */}
-              <div className="bg-[#0E121B] border border-white/[0.06] rounded-md">
-                <div className="px-4 py-3 border-b border-white/[0.06] flex items-center justify-between">
-                  <h2 className="text-[11px] font-mono uppercase tracking-[0.08em] text-[#94A3B8]">
-                    Investigation Activity
-                  </h2>
-                  <Cpu className="w-3.5 h-3.5 text-[#818CF8]" />
-                </div>
-                <div className="divide-y divide-white/[0.04]">
-                  {(data?.investigation_activity || []).length === 0 ? (
-                    <div className="p-4 text-xs text-[#64748B]">
-                      No AI investigations executed yet.
-                    </div>
-                  ) : (
-                    data?.investigation_activity.slice(0, 5).map((act) => (
-                      <Link
-                        key={act.id}
-                        to={`/incidents/${act.incident_id}/investigation`}
-                        className="px-4 py-2.5 flex items-center justify-between hover:bg-white/[0.025] transition-colors text-xs"
-                      >
-                        <div className="min-w-0">
-                          <div className="font-mono text-[11px] text-[#CBD5E1] truncate">
-                            {act.provider} / {act.model_name}
-                          </div>
-                          <div className="text-[10px] font-mono text-[#64748B] mt-0.5">
-                            {new Date(act.started_at).toLocaleTimeString()}
-                            {act.insufficient_evidence ? " · insufficient evidence" : ""}
-                          </div>
-                        </div>
-                        <StatusBadge status={act.status} />
-                      </Link>
-                    ))
+                    ) : null
                   )}
                 </div>
-              </div>
+              )}
 
-              {/* Recent Log Uploads */}
-              <div className="bg-[#0E121B] border border-white/[0.06] rounded-md">
-                <div className="px-4 py-3 border-b border-white/[0.06]">
-                  <h2 className="text-[11px] font-mono uppercase tracking-[0.08em] text-[#94A3B8]">
-                    Recent Log Ingestion
-                  </h2>
-                </div>
-                <div className="divide-y divide-white/[0.04]">
-                  {(data?.recent_files || []).length === 0 ? (
-                    <div className="p-4 text-xs text-[#64748B]">No files uploaded yet.</div>
-                  ) : (
-                    data?.recent_files.map((f) => (
-                      <div
-                        key={f.id}
-                        className="px-4 py-2.5 flex items-center justify-between text-xs"
-                      >
-                        <div className="flex items-center gap-2 min-w-0">
-                          <FileCode2 className="w-3.5 h-3.5 text-[#818CF8] shrink-0" />
-                          <span className="font-mono text-[11px] truncate text-[#E2E8F0]">
-                            {f.original_filename}
-                          </span>
+              <div className="h-36">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={data?.severity_distribution || []}>
+                    <CartesianGrid
+                      strokeDasharray="3 3"
+                      vertical={false}
+                      stroke="#E2E8F0"
+                    />
+                    <XAxis
+                      dataKey="severity"
+                      tick={{ fill: "#64748B", fontSize: 10 }}
+                      axisLine={{ stroke: "#E2E8F0" }}
+                      tickLine={false}
+                    />
+                    <YAxis
+                      allowDecimals={false}
+                      tick={{ fill: "#64748B", fontSize: 10 }}
+                      axisLine={false}
+                      tickLine={false}
+                      width={22}
+                    />
+                    <Tooltip
+                      cursor={{ fill: "#F8FAFC" }}
+                      contentStyle={{
+                        backgroundColor: "#FFFFFF",
+                        borderColor: "#E2E8F0",
+                        fontSize: "11px",
+                        color: "#0F172A",
+                        borderRadius: "6px",
+                        boxShadow: "0 4px 12px rgba(15,23,42,0.08)",
+                      }}
+                    />
+                    <Bar dataKey="count" radius={[3, 3, 0, 0]} maxBarSize={36}>
+                      {(data?.severity_distribution || []).map((entry) => (
+                        <Cell
+                          key={entry.severity}
+                          fill={SEV_COLORS[entry.severity] || "#4F46E5"}
+                        />
+                      ))}
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+
+            <div className="tm-card rounded-xl overflow-hidden">
+              <div className="px-4 py-3 border-b border-[#E2E8F0] bg-[#F8FAFC]/70 flex items-center justify-between">
+                <h2 className="text-[11px] font-mono uppercase tracking-[0.08em] text-[#475569]">
+                  AI Investigation Runs
+                </h2>
+                <Cpu className="w-3.5 h-3.5 text-[#4F46E5]" />
+              </div>
+              <div className="divide-y divide-[#F1F5F9]">
+                {(data?.investigation_activity || []).length === 0 ? (
+                  <div className="p-4 text-xs text-[#64748B]">No AI runs yet.</div>
+                ) : (
+                  data?.investigation_activity.slice(0, 5).map((act) => (
+                    <Link
+                      key={act.id}
+                      to={`/incidents/${act.incident_id}/investigation`}
+                      className="px-4 py-2.5 flex items-center justify-between hover:bg-[#F8FAFC] transition-colors text-xs"
+                    >
+                      <div className="min-w-0">
+                        <div className="font-mono text-[11px] text-[#0F172A] truncate">
+                          {act.provider} / {act.model_name}
                         </div>
-                        <div className="flex items-center gap-2 shrink-0 ml-2 font-mono text-[10px] tabular-nums">
-                          {f.error_count > 0 && (
-                            <span className="text-[#F87171]">{f.error_count} err</span>
-                          )}
-                          <span className="text-[#64748B]">
-                            {f.parsed_lines}/{f.total_lines}
-                          </span>
+                        <div className="text-[10px] font-mono text-[#64748B] mt-0.5">
+                          {new Date(act.started_at).toLocaleTimeString()}
+                          {act.insufficient_evidence ? " · insufficient evidence" : ""}
                         </div>
                       </div>
-                    ))
-                  )}
-                </div>
+                      <StatusBadge status={act.status} />
+                    </Link>
+                  ))
+                )}
+              </div>
+            </div>
+
+            <div className="tm-card rounded-xl overflow-hidden">
+              <div className="px-4 py-3 border-b border-[#E2E8F0] bg-[#F8FAFC]/70">
+                <h2 className="text-[11px] font-mono uppercase tracking-[0.08em] text-[#475569]">
+                  Recent Log Ingestion
+                </h2>
+              </div>
+              <div className="divide-y divide-[#F1F5F9]">
+                {(data?.recent_files || []).length === 0 ? (
+                  <div className="p-4 text-xs text-[#64748B]">No files uploaded yet.</div>
+                ) : (
+                  data?.recent_files.map((f) => (
+                    <div
+                      key={f.id}
+                      className="px-4 py-2.5 flex items-center justify-between text-xs hover:bg-[#F8FAFC] transition-colors"
+                    >
+                      <div className="flex items-center gap-2 min-w-0">
+                        <FileCode2 className="w-3.5 h-3.5 text-[#4F46E5] shrink-0" />
+                        <span className="font-mono text-[11px] truncate text-[#0F172A]">
+                          {f.original_filename}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0 ml-2 font-mono text-[10px] tabular-nums">
+                        {f.error_count > 0 && (
+                          <span className="text-[#DC2626]">{f.error_count} err</span>
+                        )}
+                        <span className="text-[#64748B]">
+                          {f.parsed_lines}/{f.total_lines}
+                        </span>
+                      </div>
+                    </div>
+                  ))
+                )}
               </div>
             </div>
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }

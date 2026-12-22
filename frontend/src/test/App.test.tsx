@@ -67,8 +67,8 @@ describe("TraceMind Frontend", () => {
       </MemoryRouter>
     );
 
-    expect(await screen.findByText("DB Pool Exhaustion")).toBeInTheDocument();
-    expect(screen.getByText("INC-1001")).toBeInTheDocument();
+    expect((await screen.findAllByText("DB Pool Exhaustion")).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("INC-1001").length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText("Operations Overview")).toBeInTheDocument();
   });
 

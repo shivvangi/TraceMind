@@ -32,11 +32,11 @@ export function ReportsPage() {
   }, [selectedInvId]);
 
   return (
-    <div className="p-5 max-w-5xl mx-auto space-y-4">
-      <div className="border-b border-[#263247] pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+    <div className="px-4 lg:px-8 py-6 max-w-6xl mx-auto space-y-5">
+      <div className="border-b border-[#E2E8F0] pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-lg font-semibold tracking-tight">Investigation Reports</h1>
-          <p className="text-xs text-[#94A3B8] mt-0.5">
+          <h1 className="text-lg font-semibold tracking-tight text-[#0F172A]">Investigation Reports</h1>
+          <p className="text-xs text-[#64748B] mt-0.5">
             Editorial engineering postmortems grounded in verified log citations.
           </p>
         </div>
@@ -45,13 +45,13 @@ export function ReportsPage() {
           <div className="flex items-center gap-2">
             <a
               href={getReportDownloadUrl(selectedInvId, "markdown")}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs bg-[#151D2E] hover:bg-[#1E293B] border border-[#263247] rounded"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] rounded-md text-[#334155] tm-btn-secondary"
             >
               <Download className="w-3.5 h-3.5" /> Export Markdown
             </a>
             <a
               href={getReportDownloadUrl(selectedInvId, "pdf")}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs bg-[#6366F1] hover:bg-[#5558E6] text-white rounded"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs bg-[#4F46E5] hover:bg-[#4338CA] text-white rounded-md tm-btn-primary"
             >
               <Download className="w-3.5 h-3.5" /> Export PDF
             </a>
@@ -60,18 +60,18 @@ export function ReportsPage() {
       </div>
 
       {incidents.length === 0 ? (
-        <div className="p-8 bg-[#111827] border border-[#263247] rounded text-center text-xs text-[#94A3B8]">
-          <FileText className="w-6 h-6 text-[#64748B] mx-auto mb-2" />
+        <div className="p-8 tm-card rounded-xl text-center text-xs text-[#64748B]">
+          <FileText className="w-6 h-6 text-[#94A3B8] mx-auto mb-2" />
           No completed investigations yet. Run an investigation to generate reports.
         </div>
       ) : (
         <>
           <div className="flex items-center gap-2">
-            <label className="text-xs text-[#94A3B8]">Select Investigation:</label>
+            <label className="text-xs text-[#475569]">Select Investigation:</label>
             <select
               value={selectedInvId}
               onChange={(e) => setSelectedInvId(e.target.value)}
-              className="px-3 py-1.5 text-xs bg-[#111827] border border-[#263247] rounded text-[#F8FAFC]"
+              className="px-3 py-1.5 text-xs bg-white border border-[#E2E8F0] rounded-md text-[#0F172A]"
             >
               {incidents.map((inc) => (
                 <option key={inc.id} value={inc.latest_investigation_id || ""}>
@@ -81,11 +81,11 @@ export function ReportsPage() {
             </select>
           </div>
 
-          <div className="bg-[#111827] border border-[#263247] rounded p-6">
+          <div className="tm-card rounded-xl p-6">
             {loading ? (
-              <div className="text-xs text-[#94A3B8]">Generating report...</div>
+              <div className="text-xs text-[#64748B]">Generating report...</div>
             ) : (
-              <pre className="font-mono text-xs text-[#E2E8F0] whitespace-pre-wrap leading-relaxed">
+              <pre className="font-mono text-xs text-[#0F172A] whitespace-pre-wrap leading-relaxed">
                 {markdown}
               </pre>
             )}
