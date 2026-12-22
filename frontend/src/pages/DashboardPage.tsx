@@ -11,11 +11,15 @@ import {
   YAxis,
 } from "recharts";
 import {
+  Activity,
   ArrowRight,
   ArrowUpRight,
+  CheckCircle2,
   Cpu,
   Database,
   FileCode2,
+  Flame,
+  Layers,
   Plus,
   Radio,
   Search,
@@ -134,7 +138,7 @@ export function DashboardPage() {
 
       {/* Top Hero Command Split */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
-        <div className="xl:col-span-7 tm-card rounded-xl p-6 flex flex-col justify-between">
+        <div className="xl:col-span-7 tm-card rounded-2xl p-6 flex flex-col justify-between bg-gradient-to-br from-white/60 via-white/40 to-[#EEF2FF]/45">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <span
@@ -216,11 +220,16 @@ export function DashboardPage() {
         </div>
 
         {/* 2x2 Bento Telemetry Cluster */}
-        <div className="xl:col-span-5 grid grid-cols-2 gap-3.5">
-          <div className="tm-card-interactive rounded-xl p-4 flex flex-col justify-between border-t-2 border-t-[#94A3B8]">
-            <span className="text-[10px] font-mono uppercase tracking-[0.08em] text-[#64748B]">
-              Total Incidents
-            </span>
+        <div className="xl:col-span-5 grid grid-cols-2 gap-4">
+          <div className="tm-card-interactive rounded-2xl p-4 flex flex-col justify-between">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-mono uppercase tracking-[0.08em] text-[#64748B]">
+                Total Incidents
+              </span>
+              <span className="w-8 h-8 rounded-xl bg-[#F1F5F9]/90 border border-white flex items-center justify-center text-[#475569] shadow-xs">
+                <Layers className="w-4 h-4" />
+              </span>
+            </div>
             <div className="mt-3 flex items-baseline justify-between">
               <span className="text-3xl font-mono font-semibold tabular-nums tracking-[-0.03em] text-[#0F172A]">
                 {loading ? "—" : data?.stats.total_incidents ?? 0}
@@ -229,10 +238,15 @@ export function DashboardPage() {
             </div>
           </div>
 
-          <div className="tm-card-interactive rounded-xl p-4 flex flex-col justify-between border-t-2 border-t-[#4F46E5]">
-            <span className="text-[10px] font-mono uppercase tracking-[0.08em] text-[#64748B]">
-              Active Investigations
-            </span>
+          <div className="tm-card-interactive rounded-2xl p-4 flex flex-col justify-between">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-mono uppercase tracking-[0.08em] text-[#64748B]">
+                Active
+              </span>
+              <span className="w-8 h-8 rounded-xl bg-[#EEF2FF]/90 border border-white flex items-center justify-center text-[#4F46E5] shadow-xs">
+                <Activity className="w-4 h-4" />
+              </span>
+            </div>
             <div className="mt-3 flex items-baseline justify-between">
               <span className="text-3xl font-mono font-semibold tabular-nums tracking-[-0.03em] text-[#4F46E5]">
                 {loading ? "—" : data?.stats.active_investigations ?? 0}
@@ -241,10 +255,15 @@ export function DashboardPage() {
             </div>
           </div>
 
-          <div className="tm-card-interactive rounded-xl p-4 flex flex-col justify-between border-t-2 border-t-[#16A34A]">
-            <span className="text-[10px] font-mono uppercase tracking-[0.08em] text-[#64748B]">
-              Resolved
-            </span>
+          <div className="tm-card-interactive rounded-2xl p-4 flex flex-col justify-between">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-mono uppercase tracking-[0.08em] text-[#64748B]">
+                Resolved
+              </span>
+              <span className="w-8 h-8 rounded-xl bg-[#F0FDF4]/90 border border-white flex items-center justify-center text-[#16A34A] shadow-xs">
+                <CheckCircle2 className="w-4 h-4" />
+              </span>
+            </div>
             <div className="mt-3 flex items-baseline justify-between">
               <span className="text-3xl font-mono font-semibold tabular-nums tracking-[-0.03em] text-[#15803D]">
                 {loading ? "—" : data?.stats.resolved_incidents ?? 0}
@@ -253,10 +272,15 @@ export function DashboardPage() {
             </div>
           </div>
 
-          <div className="tm-card-interactive rounded-xl p-4 flex flex-col justify-between border-t-2 border-t-[#DC2626]">
-            <span className="text-[10px] font-mono uppercase tracking-[0.08em] text-[#64748B]">
-              Critical Severity
-            </span>
+          <div className="tm-card-interactive rounded-2xl p-4 flex flex-col justify-between">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-mono uppercase tracking-[0.08em] text-[#64748B]">
+                Critical
+              </span>
+              <span className="w-8 h-8 rounded-xl bg-[#FEF2F2]/90 border border-white flex items-center justify-center text-[#DC2626] shadow-xs">
+                <Flame className="w-4 h-4" />
+              </span>
+            </div>
             <div className="mt-3 flex items-baseline justify-between">
               <span className="text-3xl font-mono font-semibold tabular-nums tracking-[-0.03em] text-[#B91C1C]">
                 {loading ? "—" : data?.stats.critical_incidents ?? 0}
@@ -278,7 +302,7 @@ export function DashboardPage() {
       ) : (
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
           {/* Incident Stream */}
-          <div className="xl:col-span-8 tm-card rounded-xl flex flex-col overflow-hidden">
+          <div className="xl:col-span-8 tm-card rounded-2xl flex flex-col overflow-hidden">
             <div className="px-4 py-3 border-b border-[#E2E8F0]/70 bg-white/35 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
               <div className="flex items-center gap-2">
                 <h2 className="text-[11px] font-mono uppercase tracking-[0.08em] text-[#475569]">
@@ -386,7 +410,7 @@ export function DashboardPage() {
 
           {/* Right Telemetry Dock */}
           <div className="xl:col-span-4 space-y-5">
-            <div className="tm-card rounded-xl p-4">
+            <div className="tm-card rounded-2xl p-4">
               <div className="flex items-center justify-between mb-3">
                 <h2 className="text-[11px] font-mono uppercase tracking-[0.08em] text-[#475569]">
                   Severity Distribution
@@ -457,7 +481,7 @@ export function DashboardPage() {
               </div>
             </div>
 
-            <div className="tm-card rounded-xl overflow-hidden">
+            <div className="tm-card rounded-2xl overflow-hidden">
               <div className="px-4 py-3 border-b border-[#E2E8F0]/70 bg-white/35 flex items-center justify-between">
                 <h2 className="text-[11px] font-mono uppercase tracking-[0.08em] text-[#475569]">
                   AI Investigation Runs
@@ -501,7 +525,7 @@ export function DashboardPage() {
               </div>
             </div>
 
-            <div className="tm-card rounded-xl overflow-hidden">
+            <div className="tm-card rounded-2xl overflow-hidden">
               <div className="px-4 py-3 border-b border-[#E2E8F0]/70 bg-white/35">
                 <h2 className="text-[11px] font-mono uppercase tracking-[0.08em] text-[#475569]">
                   Recent Log Ingestion
