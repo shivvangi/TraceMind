@@ -289,29 +289,32 @@ export function DashboardPage() {
                 </span>
               </div>
 
-              <div className="flex items-center gap-2">
-                <div className="relative">
-                  <Search className="w-3.5 h-3.5 text-[#94A3B8] absolute left-2.5 top-2" />
-                  <input
-                    type="text"
-                    placeholder="Filter incidents..."
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    className="pl-8 pr-2.5 py-1 text-xs bg-white border border-[#E2E8F0] rounded-md text-[#0F172A] placeholder-[#94A3B8] focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/15 transition-all"
-                  />
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <div className="relative mr-1">
+                    <Search className="w-3.5 h-3.5 text-[#94A3B8] absolute left-2.5 top-2" />
+                    <input
+                      type="text"
+                      placeholder="Filter incidents..."
+                      value={search}
+                      onChange={(e) => setSearch(e.target.value)}
+                      className="pl-8 pr-2.5 py-1 text-xs bg-white border border-[#E2E8F0] rounded-lg text-[#0F172A] placeholder-[#94A3B8] focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/15 transition-all"
+                    />
+                  </div>
+                  {(["", "CRITICAL", "HIGH", "MEDIUM", "LOW"] as const).map((sev) => (
+                    <button
+                      key={sev || "ALL"}
+                      type="button"
+                      onClick={() => setSevFilter(sev)}
+                      className={`px-2 py-1 text-[10px] font-mono rounded-lg border tm-pill-tab ${
+                        sevFilter === sev
+                          ? "bg-[#0F172A] text-white border-[#0F172A]"
+                          : "bg-white text-[#64748B] border-[#E2E8F0] hover:border-[#CBD5E1] hover:text-[#0F172A]"
+                      }`}
+                    >
+                      {sev || "ALL"}
+                    </button>
+                  ))}
                 </div>
-                <select
-                  value={sevFilter}
-                  onChange={(e) => setSevFilter(e.target.value)}
-                  className="px-2.5 py-1 text-xs bg-white border border-[#E2E8F0] rounded-md text-[#334155] focus:outline-none focus:border-[#4F46E5]"
-                >
-                  <option value="">All Severities</option>
-                  <option value="CRITICAL">CRITICAL</option>
-                  <option value="HIGH">HIGH</option>
-                  <option value="MEDIUM">MEDIUM</option>
-                  <option value="LOW">LOW</option>
-                </select>
-              </div>
             </div>
 
             <div className="divide-y divide-[#F1F5F9]">
