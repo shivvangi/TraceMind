@@ -68,13 +68,13 @@ export function Layout() {
           "--mx": "50%",
           "--my": "15%",
           backgroundImage:
-            "radial-gradient(760px circle at var(--mx) var(--my), rgba(79, 70, 229, 0.08), rgba(14, 165, 233, 0.045) 42%, transparent 74%)",
+            "radial-gradient(680px circle at var(--mx) var(--my), rgba(79, 70, 229, 0.16), rgba(14, 165, 233, 0.10) 42%, transparent 72%), linear-gradient(135deg, #F8FAFC 0%, #EEF2FF 52%, #F0F9FF 100%)",
         } as React.CSSProperties
       }
     >
       {/* Floating Glassmorphic Pill-Dock Navigation */}
       <div className="sticky top-0 z-40 px-4 lg:px-8 pt-3 pb-1">
-        <header className="h-14 bg-white/85 backdrop-blur-xl border border-[#E2E8F0]/90 rounded-2xl shadow-[0_6px_24px_-6px_rgba(15,23,42,0.07)] px-4 flex items-center justify-between gap-4">
+        <header className="h-14 bg-white/60 backdrop-blur-xl border border-[#E2E8F0]/80 rounded-2xl shadow-[0_6px_24px_-6px_rgba(15,23,42,0.06)] px-4 flex items-center justify-between gap-4">
           {/* Brand */}
           <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
             <TraceMindLogo className="w-8 h-8 rounded-lg transition-transform duration-200 group-hover:scale-105 group-hover:rotate-[-2deg]" />

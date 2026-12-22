@@ -279,7 +279,7 @@ export function DashboardPage() {
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
           {/* Incident Stream */}
           <div className="xl:col-span-8 tm-card rounded-xl flex flex-col overflow-hidden">
-            <div className="px-4 py-3 border-b border-[#E2E8F0] bg-[#F8FAFC]/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+            <div className="px-4 py-3 border-b border-[#E2E8F0]/70 bg-white/35 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
               <div className="flex items-center gap-2">
                 <h2 className="text-[11px] font-mono uppercase tracking-[0.08em] text-[#475569]">
                   Incident Stream
@@ -458,7 +458,7 @@ export function DashboardPage() {
             </div>
 
             <div className="tm-card rounded-xl overflow-hidden">
-              <div className="px-4 py-3 border-b border-[#E2E8F0] bg-[#F8FAFC]/70 flex items-center justify-between">
+              <div className="px-4 py-3 border-b border-[#E2E8F0]/70 bg-white/35 flex items-center justify-between">
                 <h2 className="text-[11px] font-mono uppercase tracking-[0.08em] text-[#475569]">
                   AI Investigation Runs
                 </h2>
@@ -491,7 +491,7 @@ export function DashboardPage() {
             </div>
 
             <div className="tm-card rounded-xl overflow-hidden">
-              <div className="px-4 py-3 border-b border-[#E2E8F0] bg-[#F8FAFC]/70">
+              <div className="px-4 py-3 border-b border-[#E2E8F0]/70 bg-white/35">
                 <h2 className="text-[11px] font-mono uppercase tracking-[0.08em] text-[#475569]">
                   Recent Log Ingestion
                 </h2>
