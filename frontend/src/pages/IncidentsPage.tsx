@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpDown, Plus, Search } from "lucide-react";
-import { fetchIncidents } from "../services/api";
+import { ArrowUpDown, Plus, Search, Trash2 } from "lucide-react";
+import { deleteIncident, fetchIncidents } from "../services/api";
 import type { IncidentSummary } from "../types";
 import { SeverityBadge, StatusBadge } from "../components/StatusBadge";
 
@@ -36,7 +36,7 @@ export function IncidentsPage() {
   }, [severity, status, sortDir]);
 
   return (
-    <div className="p-5 max-w-[1440px] mx-auto space-y-4">
+    <div className="p-6 space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#263247] pb-4">
         <div>
           <h1 className="text-lg font-semibold tracking-tight">Incidents</h1>
@@ -116,18 +116,19 @@ export function IncidentsPage() {
               <th className="py-2.5 px-3">Logs</th>
               <th className="py-2.5 px-3">Investigation</th>
               <th className="py-2.5 px-3">Created</th>
+              <th className="py-2.5 px-3 text-right">Delete</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[#263247] text-xs">
             {loading ? (
               <tr>
-                <td colSpan={8} className="p-6 text-center text-[#94A3B8]">
+                <td colSpan={9} className="p-6 text-center text-[#94A3B8]">
                   Loading incidents...
                 </td>
               </tr>
             ) : incidents.length === 0 ? (
               <tr>
-                <td colSpan={8} className="p-6 text-center text-[#94A3B8]">
+                <td colSpan={9} className="p-6 text-center text-[#94A3B8]">
                   No incidents match your filters.
                 </td>
               </tr>
@@ -165,6 +166,19 @@ export function IncidentsPage() {
                   </td>
                   <td className="py-2.5 px-3 font-mono text-[11px] text-[#94A3B8] whitespace-nowrap">
                     {new Date(inc.created_at).toLocaleString()}
+                  </td>
+                  <td className="py-2.5 px-3 text-right">
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        await deleteIncident(inc.id);
+                        await load();
+                      }}
+                      title="Delete incident"
+                      className="p-1 text-[#64748B] hover:text-[#FCA5A5]"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
                   </td>
                 </tr>
               ))

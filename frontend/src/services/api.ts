@@ -59,6 +59,10 @@ export async function updateIncident(
   return data;
 }
 
+export async function deleteIncident(id: string): Promise<void> {
+  await api.delete(`/incidents/${id}`);
+}
+
 export async function uploadIncidentFiles(
   incidentId: string,
   files: File[],
