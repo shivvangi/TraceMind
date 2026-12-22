@@ -15,6 +15,8 @@ import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Cpu,
   Database,
   FileCode2,
@@ -50,6 +52,8 @@ export function DashboardPage() {
   const [sevFilter, setSevFilter] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [wsConnected, setWsConnected] = useState(false);
+  const [spotlightIndex, setSpotlightIndex] = useState(0);
+  const [spotlightPaused, setSpotlightPaused] = useState(false);
   const navigate = useNavigate();
 
   const load = async () => {
@@ -121,10 +125,18 @@ export function DashboardPage() {
     return matchesSearch && matchesSev;
   });
 
-  const spotlight =
-    (data?.recent_incidents || []).find((i) => i.severity === "CRITICAL") ||
-    data?.recent_incidents?.[0] ||
-    null;
+  const spotlightList = data?.recent_incidents || [];
+  const safeSpotlightIndex =
+    spotlightList.length > 0 ? spotlightIndex % spotlightList.length : 0;
+  const spotlight = spotlightList[safeSpotlightIndex] || null;
+
+  useEffect(() => {
+    if (spotlightList.length <= 1 || spotlightPaused) return;
+    const timer = window.setInterval(() => {
+      setSpotlightIndex((prev) => (prev + 1) % spotlightList.length);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [spotlightList.length, spotlightPaused]);
 
   const totalSev = (data?.severity_distribution || []).reduce((acc, s) => acc + s.count, 0);
 
@@ -138,7 +150,11 @@ export function DashboardPage() {
 
       {/* Top Hero Command Split */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
-        <div className="xl:col-span-7 tm-card rounded-2xl p-6 flex flex-col justify-between bg-gradient-to-br from-white/60 via-white/40 to-[#EEF2FF]/45">
+        <div
+          onMouseEnter={() => setSpotlightPaused(true)}
+          onMouseLeave={() => setSpotlightPaused(false)}
+          className="xl:col-span-7 tm-card rounded-2xl p-6 flex flex-col justify-between bg-gradient-to-br from-white/60 via-white/40 to-[#EEF2FF]/45"
+        >
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <span
@@ -156,14 +172,45 @@ export function DashboardPage() {
               </span>
             </div>
 
-            <button
-              onClick={handleLoadDemo}
-              disabled={loadingDemo}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-medium bg-[#F8FAFC] hover:bg-white text-[#334155] border border-[#E2E8F0] rounded-md tm-btn-secondary disabled:opacity-50"
-            >
-              <Database className="w-3.5 h-3.5 text-[#4F46E5]" />
-              {loadingDemo ? "Loading..." : "Load Demo Scenario"}
-            </button>
+            <div className="flex items-center gap-2">
+              {spotlightList.length > 1 && (
+                <div className="inline-flex items-center gap-1 px-1.5 py-1 bg-white/75 border border-[#E2E8F0] rounded-lg">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSpotlightIndex(
+                        (prev) => (prev - 1 + spotlightList.length) % spotlightList.length
+                      )
+                    }
+                    aria-label="Previous incident"
+                    className="p-0.5 text-[#475569] hover:text-[#4F46E5] transition-colors"
+                  >
+                    <ChevronLeft className="w-3.5 h-3.5" />
+                  </button>
+                  <span className="px-1 text-[10px] font-mono text-[#64748B] tabular-nums">
+                    {safeSpotlightIndex + 1}/{spotlightList.length}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSpotlightIndex((prev) => (prev + 1) % spotlightList.length)
+                    }
+                    aria-label="Next incident"
+                    className="p-0.5 text-[#475569] hover:text-[#4F46E5] transition-colors"
+                  >
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              )}
+              <button
+                onClick={handleLoadDemo}
+                disabled={loadingDemo}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-medium bg-[#F8FAFC] hover:bg-white text-[#334155] border border-[#E2E8F0] rounded-md tm-btn-secondary disabled:opacity-50"
+              >
+                <Database className="w-3.5 h-3.5 text-[#4F46E5]" />
+                {loadingDemo ? "Loading..." : "Load Demo Scenario"}
+              </button>
+            </div>
           </div>
 
           {spotlight ? (
