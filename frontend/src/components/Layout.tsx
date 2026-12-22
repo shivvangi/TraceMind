@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { TraceMindLogo } from "./TraceMindLogo";
+import { ParticleBackground } from "./ParticleBackground";
 
 const navItems = [
   { to: "/", label: "Overview", icon: LayoutDashboard, end: true, shortcut: "G O" },
@@ -72,6 +73,9 @@ export function Layout() {
         } as React.CSSProperties
       }
     >
+      {/* Floating Blue & Purple Logo-Toned Particle Field */}
+      <ParticleBackground />
+
       {/* Floating Glassmorphic Pill-Dock Navigation */}
       <div className="sticky top-0 z-40 px-4 lg:px-8 pt-3 pb-1">
         <header className="h-14 bg-white/60 backdrop-blur-xl border border-[#E2E8F0]/80 rounded-2xl shadow-[0_6px_24px_-6px_rgba(15,23,42,0.06)] px-4 flex items-center justify-between gap-4">
