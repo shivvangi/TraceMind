@@ -32,11 +32,9 @@
 
 ## Screenshots
 
-> Drop your screenshots into `docs/screenshots/` with the filenames below to display them here.
-
-| Operations Dashboard & Spotlight | 3-Pane Investigation Workspace |
+| Operations Dashboard & Spotlight | Incidents Management |
 | :---: | :---: |
-| ![Operations Dashboard](docs/screenshots/dashboard.png) | ![Investigation Workspace](docs/screenshots/workspace.png) |
+| ![Operations Dashboard](docs/screenshots/dashboard.png) | ![Incidents Management](docs/screenshots/incidents.png) |
 
 | Evidence Explorer | Editorial Postmortem Reports |
 | :---: | :---: |
