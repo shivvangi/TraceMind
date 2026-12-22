@@ -163,10 +163,13 @@ export interface DashboardData {
   investigation_activity: Array<{
     id: string;
     incident_id: string;
+    incident_code?: string;
+    incident_title?: string;
     status: string;
     provider: string;
     model_name: string;
     insufficient_evidence: boolean;
+    hypothesis_count?: number;
     started_at: string;
     completed_at: string | null;
   }>;

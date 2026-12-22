@@ -464,7 +464,7 @@ export function DashboardPage() {
                 </h2>
                 <Cpu className="w-3.5 h-3.5 text-[#4F46E5]" />
               </div>
-              <div className="divide-y divide-[#F1F5F9]">
+              <div className="divide-y divide-[#F1F5F9]/80">
                 {(data?.investigation_activity || []).length === 0 ? (
                   <div className="p-4 text-xs text-[#64748B]">No AI runs yet.</div>
                 ) : (
@@ -472,15 +472,26 @@ export function DashboardPage() {
                     <Link
                       key={act.id}
                       to={`/incidents/${act.incident_id}/investigation`}
-                      className="px-4 py-2.5 flex items-center justify-between hover:bg-[#F8FAFC] transition-colors text-xs"
+                      className="px-4 py-2.5 flex items-center justify-between gap-3 hover:bg-white/60 transition-colors text-xs"
                     >
                       <div className="min-w-0">
-                        <div className="font-mono text-[11px] text-[#0F172A] truncate">
-                          {act.provider} / {act.model_name}
+                        <div className="flex items-center gap-1.5 truncate">
+                          {act.incident_code && (
+                            <span className="font-mono text-[11px] font-medium text-[#4F46E5] shrink-0">
+                              {act.incident_code}
+                            </span>
+                          )}
+                          <span className="font-medium text-[#0F172A] truncate">
+                            {act.incident_title || `${act.provider} / ${act.model_name}`}
+                          </span>
                         </div>
-                        <div className="text-[10px] font-mono text-[#64748B] mt-0.5">
-                          {new Date(act.started_at).toLocaleTimeString()}
-                          {act.insufficient_evidence ? " · insufficient evidence" : ""}
+                        <div className="text-[10px] font-mono text-[#64748B] mt-0.5 truncate">
+                          {act.model_name} · {new Date(act.started_at).toLocaleTimeString()}
+                          {act.insufficient_evidence
+                            ? " · insufficient evidence"
+                            : act.hypothesis_count
+                            ? ` · ${act.hypothesis_count} hyp`
+                            : ""}
                         </div>
                       </div>
                       <StatusBadge status={act.status} />
@@ -496,14 +507,15 @@ export function DashboardPage() {
                   Recent Log Ingestion
                 </h2>
               </div>
-              <div className="divide-y divide-[#F1F5F9]">
+              <div className="divide-y divide-[#F1F5F9]/80">
                 {(data?.recent_files || []).length === 0 ? (
                   <div className="p-4 text-xs text-[#64748B]">No files uploaded yet.</div>
                 ) : (
                   data?.recent_files.map((f) => (
-                    <div
+                    <Link
                       key={f.id}
-                      className="px-4 py-2.5 flex items-center justify-between text-xs hover:bg-[#F8FAFC] transition-colors"
+                      to={`/incidents/${f.incident_id}/investigation`}
+                      className="px-4 py-2.5 flex items-center justify-between text-xs hover:bg-white/60 transition-colors"
                     >
                       <div className="flex items-center gap-2 min-w-0">
                         <FileCode2 className="w-3.5 h-3.5 text-[#4F46E5] shrink-0" />
@@ -513,13 +525,20 @@ export function DashboardPage() {
                       </div>
                       <div className="flex items-center gap-2 shrink-0 ml-2 font-mono text-[10px] tabular-nums">
                         {f.error_count > 0 && (
-                          <span className="text-[#DC2626]">{f.error_count} err</span>
+                          <span className="px-1.5 py-0.5 rounded bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA]">
+                            {f.error_count} err
+                          </span>
+                        )}
+                        {f.warning_count > 0 && (
+                          <span className="px-1.5 py-0.5 rounded bg-[#FFFBEB] text-[#B45309] border border-[#FDE68A]">
+                            {f.warning_count} warn
+                          </span>
                         )}
                         <span className="text-[#64748B]">
                           {f.parsed_lines}/{f.total_lines}
                         </span>
                       </div>
-                    </div>
+                    </Link>
                   ))
                 )}
               </div>

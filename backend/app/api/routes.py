@@ -120,20 +120,27 @@ def get_dashboard(db: Session = Depends(get_db)):
     recent_files = [SourceFileOut.model_validate(f) for f in recent_files_rows]
 
     recent_investigations = (
-        db.query(Investigation).order_by(desc(Investigation.started_at)).limit(10).all()
+        db.query(Investigation, Incident.incident_code, Incident.title)
+        .join(Incident, Investigation.incident_id == Incident.id)
+        .order_by(desc(Investigation.started_at))
+        .limit(10)
+        .all()
     )
     activity = [
         {
             "id": inv.id,
             "incident_id": inv.incident_id,
+            "incident_code": inc_code,
+            "incident_title": inc_title,
             "status": inv.status,
             "provider": inv.provider,
             "model_name": inv.model_name,
             "insufficient_evidence": inv.insufficient_evidence,
+            "hypothesis_count": db.query(func.count(Hypothesis.id)).filter(Hypothesis.investigation_id == inv.id).scalar() or 0,
             "started_at": inv.started_at.isoformat(),
             "completed_at": inv.completed_at.isoformat() if inv.completed_at else None,
         }
-        for inv in recent_investigations
+        for inv, inc_code, inc_title in recent_investigations
     ]
 
     return {

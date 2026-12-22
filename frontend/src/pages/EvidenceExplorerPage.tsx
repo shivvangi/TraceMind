@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Search } from "lucide-react";
+import { Check, Copy, Search } from "lucide-react";
 import { fetchIncidentEvents, fetchIncidents } from "../services/api";
 import type { IncidentSummary, LogEvent } from "../types";
 import { SeverityBadge } from "../components/StatusBadge";
@@ -11,6 +11,7 @@ export function EvidenceExplorerPage() {
   const [selectedEvent, setSelectedEvent] = useState<LogEvent | null>(null);
   const [search, setSearch] = useState("");
   const [severity, setSeverity] = useState("");
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     fetchIncidents({ page_size: 50 }).then((res) => {
@@ -106,8 +107,24 @@ export function EvidenceExplorerPage() {
         </div>
 
         <div className="tm-card rounded-xl p-4 space-y-3">
-          <div className="text-[11px] font-mono uppercase tracking-wider text-[#64748B]">
-            Source Evidence Inspector
+          <div className="flex items-center justify-between">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-[#64748B]">
+              Source Evidence Inspector
+            </div>
+            {selectedEvent && (
+              <button
+                type="button"
+                onClick={() => {
+                  navigator.clipboard?.writeText(selectedEvent.raw_log_text);
+                  setCopied(true);
+                  setTimeout(() => setCopied(false), 1500);
+                }}
+                className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-mono bg-white/70 hover:bg-white border border-[#E2E8F0] rounded-md text-[#334155] tm-btn-secondary"
+              >
+                {copied ? <Check className="w-3 h-3 text-[#16A34A]" /> : <Copy className="w-3 h-3" />}
+                {copied ? "Copied" : "Copy"}
+              </button>
+            )}
           </div>
           {selectedEvent ? (
             <div className="space-y-3 text-xs">

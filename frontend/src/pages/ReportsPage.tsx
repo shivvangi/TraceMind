@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Download, FileText } from "lucide-react";
+import { Check, Copy, Download, FileText } from "lucide-react";
 import {
   fetchIncidents,
   fetchReportMarkdown,
@@ -12,6 +12,7 @@ export function ReportsPage() {
   const [selectedInvId, setSelectedInvId] = useState<string>("");
   const [markdown, setMarkdown] = useState<string>("");
   const [loading, setLoading] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     fetchIncidents({ page_size: 50 }).then((res) => {
@@ -43,9 +44,22 @@ export function ReportsPage() {
 
         {selectedInvId && (
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                navigator.clipboard?.writeText(markdown);
+                setCopied(true);
+                setTimeout(() => setCopied(false), 1500);
+              }}
+              disabled={!markdown}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs bg-white/80 hover:bg-white border border-[#E2E8F0] rounded-md text-[#334155] tm-btn-secondary disabled:opacity-50"
+            >
+              {copied ? <Check className="w-3.5 h-3.5 text-[#16A34A]" /> : <Copy className="w-3.5 h-3.5" />}
+              {copied ? "Copied" : "Copy MD"}
+            </button>
             <a
               href={getReportDownloadUrl(selectedInvId, "markdown")}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] rounded-md text-[#334155] tm-btn-secondary"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs bg-white/80 hover:bg-white border border-[#E2E8F0] rounded-md text-[#334155] tm-btn-secondary"
             >
               <Download className="w-3.5 h-3.5" /> Export Markdown
             </a>
