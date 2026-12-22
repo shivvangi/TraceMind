@@ -193,9 +193,9 @@ export function InvestigationWorkspacePage() {
   const inv = detail.latest_investigation;
 
   return (
-    <div className="h-[calc(100vh-3.5rem)] flex flex-col bg-[#F8FAFC]/80">
+    <div className="px-4 lg:px-8 py-4 space-y-4 lg:h-[calc(100vh-4.5rem)] flex flex-col">
       {/* Top Workspace Bar */}
-      <div className="h-12 px-4 lg:px-6 border-b border-[#E2E8F0] bg-white flex items-center justify-between gap-3 shrink-0">
+      <div className="tm-card rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shrink-0">
         <div className="flex items-center gap-2.5 min-w-0">
           <span className="font-mono text-xs font-medium text-[#4F46E5] shrink-0">
             {detail.incident_code}
@@ -270,9 +270,9 @@ export function InvestigationWorkspacePage() {
       </div>
 
       {/* Three-Pane Diagnostic Workspace */}
-      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0 overflow-hidden">
+      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 min-h-0 overflow-hidden">
         {/* LEFT PANE */}
-        <aside className="hidden lg:flex lg:col-span-2 flex-col border-r border-[#E2E8F0] bg-white/80 overflow-y-auto">
+        <aside className="hidden lg:flex lg:col-span-2 flex-col tm-card rounded-2xl overflow-y-auto">
           <div className="p-3 border-b border-[#E2E8F0]">
             <div className="text-[10px] font-mono uppercase tracking-wider text-[#64748B] mb-2">
               Source Files ({detail.source_files.length})
@@ -352,8 +352,8 @@ export function InvestigationWorkspacePage() {
         </aside>
 
         {/* CENTER PANE: Timeline */}
-        <section className="lg:col-span-5 flex flex-col border-r border-[#E2E8F0] min-h-0 bg-white">
-          <div className="p-2.5 border-b border-[#E2E8F0] bg-[#F8FAFC] flex flex-wrap items-center gap-2 shrink-0">
+        <section className="lg:col-span-5 flex flex-col tm-card rounded-2xl min-h-0 overflow-hidden">
+          <div className="p-2.5 border-b border-[#E2E8F0]/70 bg-white/35 flex flex-wrap items-center gap-2 shrink-0">
             <div className="relative flex-1 min-w-[140px]">
               <Search className="w-3.5 h-3.5 text-[#94A3B8] absolute left-2 top-2" />
               <input
@@ -479,8 +479,8 @@ export function InvestigationWorkspacePage() {
         </section>
 
         {/* RIGHT PANE */}
-        <section className="lg:col-span-5 flex flex-col min-h-0 bg-[#F8FAFC]/60">
-          <div className="flex border-b border-[#E2E8F0] bg-white shrink-0">
+        <section className="lg:col-span-5 flex flex-col min-h-0 tm-card rounded-2xl overflow-hidden">
+          <div className="flex border-b border-[#E2E8F0]/70 bg-white/35 shrink-0">
             <button
               onClick={() => setRightTab("hypotheses")}
               className={`px-4 py-2.5 text-xs font-medium border-b-2 transition-colors flex items-center gap-1.5 ${
