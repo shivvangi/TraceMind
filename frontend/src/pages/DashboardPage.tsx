@@ -153,8 +153,36 @@ export function DashboardPage() {
         <div
           onMouseEnter={() => setSpotlightPaused(true)}
           onMouseLeave={() => setSpotlightPaused(false)}
-          className="xl:col-span-7 tm-card rounded-2xl p-6 flex flex-col justify-between bg-gradient-to-br from-white/60 via-white/40 to-[#EEF2FF]/45"
+          className="xl:col-span-7 tm-card rounded-2xl p-6 px-11 flex flex-col justify-between bg-gradient-to-br from-white/60 via-white/40 to-[#EEF2FF]/45 relative overflow-hidden"
         >
+          {/* Floating Left & Right Edge Arrows */}
+          {spotlightList.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={() =>
+                  setSpotlightIndex(
+                    (prev) => (prev - 1 + spotlightList.length) % spotlightList.length
+                  )
+                }
+                aria-label="Previous incident"
+                className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-white/80 hover:bg-white border border-[#E2E8F0] shadow-md flex items-center justify-center text-[#334155] hover:text-[#4F46E5] transition-all duration-150 hover:scale-110 active:scale-95"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setSpotlightIndex((prev) => (prev + 1) % spotlightList.length)
+                }
+                aria-label="Next incident"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-white/80 hover:bg-white border border-[#E2E8F0] shadow-md flex items-center justify-center text-[#334155] hover:text-[#4F46E5] transition-all duration-150 hover:scale-110 active:scale-95"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </>
+          )}
+
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <span
@@ -172,78 +200,74 @@ export function DashboardPage() {
               </span>
             </div>
 
-            <div className="flex items-center gap-2">
-              {spotlightList.length > 1 && (
-                <div className="inline-flex items-center gap-1 px-1.5 py-1 bg-white/75 border border-[#E2E8F0] rounded-lg">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setSpotlightIndex(
-                        (prev) => (prev - 1 + spotlightList.length) % spotlightList.length
-                      )
-                    }
-                    aria-label="Previous incident"
-                    className="p-0.5 text-[#475569] hover:text-[#4F46E5] transition-colors"
-                  >
-                    <ChevronLeft className="w-3.5 h-3.5" />
-                  </button>
-                  <span className="px-1 text-[10px] font-mono text-[#64748B] tabular-nums">
-                    {safeSpotlightIndex + 1}/{spotlightList.length}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setSpotlightIndex((prev) => (prev + 1) % spotlightList.length)
-                    }
-                    aria-label="Next incident"
-                    className="p-0.5 text-[#475569] hover:text-[#4F46E5] transition-colors"
-                  >
-                    <ChevronRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              )}
-              <button
-                onClick={handleLoadDemo}
-                disabled={loadingDemo}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-medium bg-[#F8FAFC] hover:bg-white text-[#334155] border border-[#E2E8F0] rounded-md tm-btn-secondary disabled:opacity-50"
-              >
-                <Database className="w-3.5 h-3.5 text-[#4F46E5]" />
-                {loadingDemo ? "Loading..." : "Load Demo Scenario"}
-              </button>
-            </div>
+            <button
+              onClick={handleLoadDemo}
+              disabled={loadingDemo}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-medium bg-[#F8FAFC] hover:bg-white text-[#334155] border border-[#E2E8F0] rounded-md tm-btn-secondary disabled:opacity-50"
+            >
+              <Database className="w-3.5 h-3.5 text-[#4F46E5]" />
+              {loadingDemo ? "Loading..." : "Load Demo Scenario"}
+            </button>
           </div>
 
-          {spotlight ? (
-            <div className="mt-5 space-y-3">
-              <div className="flex items-center gap-2.5">
-                <span className="font-mono text-xs font-medium text-[#4F46E5]">
-                  {spotlight.incident_code}
-                </span>
-                <SeverityBadge severity={spotlight.severity} />
-                <StatusBadge status={spotlight.status} />
+          {spotlightList.length > 0 ? (
+            <div className="mt-5 overflow-hidden">
+              <div
+                className="flex transition-transform duration-500 ease-out"
+                style={{ transform: `translateX(-${safeSpotlightIndex * 100}%)` }}
+              >
+                {spotlightList.map((item) => (
+                  <div key={item.id} className="w-full shrink-0 space-y-3">
+                    <div className="flex items-center gap-2.5">
+                      <span className="font-mono text-xs font-medium text-[#4F46E5]">
+                        {item.incident_code}
+                      </span>
+                      <SeverityBadge severity={item.severity} />
+                      <StatusBadge status={item.status} />
+                    </div>
+                    <h1 className="text-xl font-semibold tracking-[-0.025em] text-[#0F172A]">
+                      {item.title}
+                    </h1>
+                    <p className="text-xs text-[#475569] max-w-2xl leading-relaxed">
+                      {item.description ||
+                        `${item.file_count} log file(s) and ${item.event_count} normalized events ready for root-cause inspection.`}
+                    </p>
+                    <div className="pt-2 flex flex-wrap items-center gap-3">
+                      <Link
+                        to={`/incidents/${item.id}/investigation`}
+                        className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium bg-[#4F46E5] hover:bg-[#4338CA] text-white rounded-md tm-btn-primary"
+                      >
+                        Open Diagnostic Workspace
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                      <Link
+                        to={`/incidents/${item.id}`}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] text-[#334155] rounded-md tm-btn-secondary"
+                      >
+                        Inspect Files & Patterns
+                      </Link>
+                    </div>
+                  </div>
+                ))}
               </div>
-              <h1 className="text-xl font-semibold tracking-[-0.025em] text-[#0F172A]">
-                {spotlight.title}
-              </h1>
-              <p className="text-xs text-[#475569] max-w-2xl leading-relaxed">
-                {spotlight.description ||
-                  `${spotlight.file_count} log file(s) and ${spotlight.event_count} normalized events ready for root-cause inspection.`}
-              </p>
-              <div className="pt-2 flex flex-wrap items-center gap-3">
-                <Link
-                  to={`/incidents/${spotlight.id}/investigation`}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium bg-[#4F46E5] hover:bg-[#4338CA] text-white rounded-md tm-btn-primary"
-                >
-                  Open Diagnostic Workspace
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-                <Link
-                  to={`/incidents/${spotlight.id}`}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] text-[#334155] rounded-md tm-btn-secondary"
-                >
-                  Inspect Files & Patterns
-                </Link>
-              </div>
+
+              {spotlightList.length > 1 && (
+                <div className="mt-4 flex items-center gap-1.5">
+                  {spotlightList.map((item, idx) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setSpotlightIndex(idx)}
+                      aria-label={`Go to slide ${idx + 1}`}
+                      className={`h-1.5 rounded-full transition-all duration-300 ${
+                        idx === safeSpotlightIndex
+                          ? "w-5 bg-[#4F46E5]"
+                          : "w-1.5 bg-[#CBD5E1] hover:bg-[#94A3B8]"
+                      }`}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
           ) : (
             <div className="mt-5 space-y-3">
