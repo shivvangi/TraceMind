@@ -67,9 +67,14 @@ export function Layout() {
       style={
         {
           "--mx": "50%",
-          "--my": "15%",
-          backgroundImage:
-            "radial-gradient(680px circle at var(--mx) var(--my), rgba(79, 70, 229, 0.16), rgba(14, 165, 233, 0.10) 42%, transparent 72%), linear-gradient(135deg, #F8FAFC 0%, #EEF2FF 52%, #F0F9FF 100%)",
+          "--my": "30%",
+          backgroundColor: "#FAF9FF",
+          backgroundImage: [
+            "radial-gradient(620px circle at var(--mx) var(--my), rgba(99, 102, 241, 0.16), rgba(168, 85, 247, 0.10) 40%, transparent 72%)",
+            "radial-gradient(80% 60% at 15% 15%, rgba(199, 210, 254, 0.50), transparent 65%)",
+            "radial-gradient(80% 60% at 85% 25%, rgba(233, 213, 255, 0.52), transparent 65%)",
+            "radial-gradient(85% 65% at 50% 85%, rgba(186, 230, 253, 0.45), transparent 65%)",
+          ].join(", "),
         } as React.CSSProperties
       }
     >
@@ -77,8 +82,8 @@ export function Layout() {
       <ParticleBackground />
 
       {/* Floating Glassmorphic Pill-Dock Navigation */}
-      <div className="sticky top-0 z-40 px-4 lg:px-8 pt-3 pb-1">
-        <header className="h-14 bg-white/60 backdrop-blur-xl border border-[#E2E8F0]/80 rounded-2xl shadow-[0_6px_24px_-6px_rgba(15,23,42,0.06)] px-4 flex items-center justify-between gap-4">
+      <div className="sticky top-0 z-40 px-4 lg:px-8 pt-3.5 pb-1">
+        <header className="h-14 bg-white/65 backdrop-blur-xl border border-white/80 rounded-full shadow-[0_8px_30px_-6px_rgba(79,70,229,0.10),0_2px_8px_rgba(15,23,42,0.04)] px-5 flex items-center justify-between gap-4">
           {/* Brand */}
           <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
             <TraceMindLogo className="w-8 h-8 rounded-lg transition-transform duration-200 group-hover:scale-105 group-hover:rotate-[-2deg]" />

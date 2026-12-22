@@ -49,10 +49,10 @@ export function ParticleBackground() {
     };
     resize();
 
-    const count = Math.min(90, Math.max(45, Math.floor((width * height) / 18000)));
+    const count = Math.min(340, Math.max(180, Math.floor((width * height) / 4800)));
     const particles: Particle[] = Array.from({ length: count }, () => {
-      const baseVx = (Math.random() - 0.5) * 0.45;
-      const baseVy = (Math.random() - 0.5) * 0.45;
+      const baseVx = (Math.random() - 0.5) * 0.35;
+      const baseVy = (Math.random() - 0.5) * 0.35;
       return {
         x: Math.random() * width,
         y: Math.random() * height,
@@ -60,9 +60,9 @@ export function ParticleBackground() {
         vy: baseVy,
         baseVx,
         baseVy,
-        radius: 1.4 + Math.random() * 2.1,
+        radius: 0.75 + Math.random() * 1.15,
         color: COLORS[Math.floor(Math.random() * COLORS.length)],
-        alpha: 0.25 + Math.random() * 0.35,
+        alpha: 0.28 + Math.random() * 0.42,
       };
     });
 
