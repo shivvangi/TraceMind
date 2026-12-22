@@ -11,7 +11,6 @@ import {
   PlusSquare,
   Search,
   Settings,
-  ShieldCheck,
   X,
 } from "lucide-react";
 import { TraceMindLogo } from "./TraceMindLogo";
@@ -131,11 +130,6 @@ export function Layout() {
                 <Command className="w-2.5 h-2.5" />K
               </kbd>
             </button>
-
-            <div className="hidden xl:flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-mono text-[#475569] border border-[#E2E8F0] rounded-xl bg-[#F8FAFC]">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#16A34A]" />
-              <span>Read-only</span>
-            </div>
 
             <Link
               to="/new"
