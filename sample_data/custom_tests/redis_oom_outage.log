@@ -1,0 +1,9 @@
+2026-12-23 02:10:01 INFO [checkout-api] Request started POST /api/v1/checkout request_id=chk-501 trace_id=tr-501
+2026-12-23 02:10:01 INFO [redis-cache] Cache hit for cart:u-9921 latency_ms=2 request_id=chk-501 trace_id=tr-501
+2026-12-23 02:10:15 WARN [redis-cache] Memory usage at 96% of maxmemory (3.84GB / 4.00GB) eviction_policy=noeviction
+2026-12-23 02:10:22 ERROR [redis-cache] OOM command not allowed when used memory > 'maxmemory' exception=RedisOOMError request_id=chk-502 trace_id=tr-502
+2026-12-23 02:10:23 ERROR [session-service] Failed to write session token to redis-cache: RedisOOMError request_id=chk-502 trace_id=tr-502 exception=RedisOOMError
+2026-12-23 02:10:24 ERROR [checkout-api] HTTP 500 Internal Server Error POST /api/v1/checkout session_store_unavailable request_id=chk-502 trace_id=tr-502
+2026-12-23 02:10:28 ERROR [redis-cache] OOM command not allowed when used memory > 'maxmemory' exception=RedisOOMError request_id=chk-503 trace_id=tr-503
+2026-12-23 02:10:29 ERROR [checkout-api] HTTP 500 Internal Server Error POST /api/v1/checkout request_id=chk-503 trace_id=tr-503
+2026-12-23 02:10:35 CRITICAL [checkout-api] Checkout failure rate reached 82% in last 30s; alert triggered

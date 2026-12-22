@@ -1,0 +1,4 @@
+2026-12-23 02:40:00 INFO [edge-proxy] Health check OK status=200 latency_ms=11 request_id=hc-101
+2026-12-23 02:40:30 INFO [edge-proxy] Health check OK status=200 latency_ms=14 request_id=hc-102
+2026-12-23 02:41:00 WARN [edge-proxy] Minor DNS lookup jitter observed latency_ms=210 request_id=hc-103
+2026-12-23 02:41:30 INFO [edge-proxy] Health check OK status=200 latency_ms=12 request_id=hc-104
