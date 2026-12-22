@@ -32,13 +32,17 @@
 
 ## Screenshots
 
-| Operations Dashboard & Spotlight | Incidents Management |
+| Operations Dashboard & Spotlight | 3-Pane Investigation Workspace |
 | :---: | :---: |
-| ![Operations Dashboard](docs/screenshots/dashboard.png) | ![Incidents Management](docs/screenshots/incidents.png) |
+| ![Operations Dashboard](docs/screenshots/dashboard.png) | ![Investigation Workspace](docs/screenshots/workspace.png) |
 
-| Evidence Explorer | Editorial Postmortem Reports |
+| Incidents Management | Evidence Explorer |
 | :---: | :---: |
-| ![Evidence Explorer](docs/screenshots/evidence.png) | ![Reports](docs/screenshots/reports.png) |
+| ![Incidents Management](docs/screenshots/incidents.png) | ![Evidence Explorer](docs/screenshots/evidence.png) |
+
+| Editorial Postmortem Reports |
+| :---: |
+| ![Reports](docs/screenshots/reports.png) |
 
 ---
 
