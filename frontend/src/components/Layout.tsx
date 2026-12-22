@@ -1,28 +1,30 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
-  AlertTriangle,
   Command,
-  FileSearch,
-  FileText,
-  LayoutDashboard,
   Menu,
   Plus,
-  PlusSquare,
   Search,
-  Settings,
   X,
 } from "lucide-react";
 import { TraceMindLogo } from "./TraceMindLogo";
 import { ParticleBackground } from "./ParticleBackground";
+import {
+  EvidenceIcon,
+  IncidentsIcon,
+  InvestigateIcon,
+  OverviewIcon,
+  ReportsIcon,
+  SettingsIcon,
+} from "./NavIcons";
 
 const navItems = [
-  { to: "/", label: "Overview", icon: LayoutDashboard, end: true, shortcut: "G O" },
-  { to: "/incidents", label: "Incidents", icon: AlertTriangle, shortcut: "G I" },
-  { to: "/new", label: "Investigate", icon: PlusSquare, shortcut: "N" },
-  { to: "/evidence", label: "Evidence", icon: FileSearch, shortcut: "G E" },
-  { to: "/reports", label: "Reports", icon: FileText, shortcut: "G R" },
-  { to: "/settings", label: "Settings", icon: Settings, shortcut: "G S" },
+  { to: "/", label: "Overview", icon: OverviewIcon, end: true, shortcut: "G O" },
+  { to: "/incidents", label: "Incidents", icon: IncidentsIcon, shortcut: "G I" },
+  { to: "/new", label: "Investigate", icon: InvestigateIcon, shortcut: "N" },
+  { to: "/evidence", label: "Evidence", icon: EvidenceIcon, shortcut: "G E" },
+  { to: "/reports", label: "Reports", icon: ReportsIcon, shortcut: "G R" },
+  { to: "/settings", label: "Settings", icon: SettingsIcon, shortcut: "G S" },
 ];
 
 export function Layout() {
