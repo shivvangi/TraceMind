@@ -70,7 +70,7 @@ export function Layout() {
           "--my": "30%",
           backgroundColor: "#FAF9FF",
           backgroundImage: [
-            "radial-gradient(620px circle at var(--mx) var(--my), rgba(99, 102, 241, 0.16), rgba(168, 85, 247, 0.10) 40%, transparent 72%)",
+            "radial-gradient(340px circle at var(--mx) var(--my), rgba(99, 102, 241, 0.14), rgba(168, 85, 247, 0.08) 42%, transparent 72%)",
             "radial-gradient(80% 60% at 15% 15%, rgba(199, 210, 254, 0.50), transparent 65%)",
             "radial-gradient(80% 60% at 85% 25%, rgba(233, 213, 255, 0.52), transparent 65%)",
             "radial-gradient(85% 65% at 50% 85%, rgba(186, 230, 253, 0.45), transparent 65%)",

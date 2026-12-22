@@ -81,7 +81,7 @@ export function ParticleBackground() {
     window.addEventListener("mouseleave", onLeave);
 
     let rafId = 0;
-    const repelRadius = 135;
+    const repelRadius = 75;
 
     const tick = () => {
       ctx.clearRect(0, 0, width, height);
